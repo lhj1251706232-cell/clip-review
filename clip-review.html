@@ -2,8 +2,8 @@
 <html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.3.4">
-<script id="releaseData" type="application/json">[{"version":"1.3.4","date":"2026-12-17","title":"修复多段标注和可用总秒数显示","notes":["修复起止和可用秒数显示为 00.00 的问题。开始、结束显示当前选中段，可用显示所有已标区间的总秒数。已有标注无需重做。","播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。标注和表格均使用实际秒数。","连续两段共用同一个起止点时也可分开编辑。重叠部分只算一次。"]},{"version":"1.3.3","date":"2026-12-17","title":"播放器按每秒 60 帧显示","notes":["播放位置和总时长按「秒.帧」显示，不显示分钟。半秒显示为 0.30，0.59 的下一帧是 1.00。","可用秒数、区间和表格导出仍按实际秒数计算。只调整时间码显示，不改变视频本身。"]},{"version":"1.3.2","date":"2026-12-17","title":"播放器恢复小数秒显示","notes":["播放位置和总时长均显示累计秒数，保留两位小数。例如 1.5 秒显示为 01.50，60 秒显示为 60.00。","取消帧号和帧率标签。已有标注、可用区间和表格导出精度不变。"]},{"version":"1.3.1","date":"2026-12-17","title":"播放器改用 24 帧时间码","notes":["播放位置和总时长显示为「秒:帧」，不再显示分钟。帧号从 00 到 23，下一帧进到下一秒。","例如 01:12 表示 1.5 秒。超过一分钟时累计秒数，例如 60:00。","可用区间、时长输入和表格导出仍按秒计算，原有标注保持不变。"]},{"version":"1.3.0","date":"2026-12-17","title":"飞书快速填表（团队版）","notes":["网页版点「飞书填表」，输入团队助手的配对码和指定子表链接，先预览再确认。助手由团队单独分发。","确认时可开启「一键填表」，后续点击会直接写入同一子表。点旁边的下拉箭头可关闭或断开。","只处理已确认的标注，跳过已有不同内容的行，不上传原视频。手动复制和 CSV 仍在「导出结果」里。"]},{"version":"1.2.0","date":"2026-12-17","title":"版本更新日志","notes":["点击左上角版本号，展开任意一条记录，查看当时改了什么。","以后看到「有新版」时，可以先看改动，再选「稍后再说」或刷新。","离线版也能查看下载时已有的更新记录。"]},{"version":"1.1.0","date":"2026-12-17","title":"更新提醒和播放位置恢复","notes":["网页发现新版时只在左上角提示，不会暂停播放或自动刷新。","点击「保存并刷新」后，重新选择原素材即可回到上次的播放位置。","时间轴和可用秒数统一显示两位小数，例如 02.60–04.10 秒。导出精度保持不变。"]},{"date":"2026-12-17","title":"兼容预览更新","notes":["遇到只有声音、没有画面的素材，可选择同名、等长的兼容视频。导出保留原片名。","修复切换「评级后自动下一条」后，I、O 快捷键偶尔失效的问题。","首页补充了复制表格和配合本地 Agent 自动填表的说明。"]},{"date":"2026-12-17","title":"首发版","notes":["可批量导入本地视频，按 A、B、C、D 评级，记录瑕疵和台词。","可在时间轴拖出多个可用片段，自动合计时长。","支持本地保存、切换批次和恢复草稿。已审结果可复制到飞书或导出 CSV。"]}]</script>
+<meta name="app-version" content="1.3.5">
+<script id="releaseData" type="application/json">[{"version":"1.3.5","date":"2026-12-17","title":"记住本地素材，刷新后继续审片","notes":["使用桌面版 Edge 或 Chrome 选择文件夹并允许读取。旧批次需在新版里选一次原文件夹。","刷新后自动尝试恢复当前视频、播放位置和标注。需要授权时，点击「继续上次审核」允许读取。","本机只保存素材关联和审核记录，不上传视频。批次管理中可解除关联，原视频和标注都会保留。"]},{"version":"1.3.4","date":"2026-12-17","title":"修复多段标注和可用总秒数显示","notes":["修复起止和可用秒数显示为 00.00 的问题。开始、结束显示当前选中段，可用显示所有已标区间的总秒数。已有标注无需重做。","播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。标注和表格均使用实际秒数。","连续两段共用同一个起止点时也可分开编辑。重叠部分只算一次。"]},{"version":"1.3.3","date":"2026-12-17","title":"播放器按每秒 60 帧显示","notes":["播放位置和总时长按「秒.帧」显示，不显示分钟。半秒显示为 0.30，0.59 的下一帧是 1.00。","可用秒数、区间和表格导出仍按实际秒数计算。只调整时间码显示，不改变视频本身。"]},{"version":"1.3.2","date":"2026-12-17","title":"播放器恢复小数秒显示","notes":["播放位置和总时长均显示累计秒数，保留两位小数。例如 1.5 秒显示为 01.50，60 秒显示为 60.00。","取消帧号和帧率标签。已有标注、可用区间和表格导出精度不变。"]},{"version":"1.3.1","date":"2026-12-17","title":"播放器改用 24 帧时间码","notes":["播放位置和总时长显示为「秒:帧」，不再显示分钟。帧号从 00 到 23，下一帧进到下一秒。","例如 01:12 表示 1.5 秒。超过一分钟时累计秒数，例如 60:00。","可用区间、时长输入和表格导出仍按秒计算，原有标注保持不变。"]},{"version":"1.3.0","date":"2026-12-17","title":"飞书快速填表（团队版）","notes":["网页版点「飞书填表」，输入团队助手的配对码和指定子表链接，先预览再确认。助手由团队单独分发。","确认时可开启「一键填表」，后续点击会直接写入同一子表。点旁边的下拉箭头可关闭或断开。","只处理已确认的标注，跳过已有不同内容的行，不上传原视频。手动复制和 CSV 仍在「导出结果」里。"]},{"version":"1.2.0","date":"2026-12-17","title":"版本更新日志","notes":["点击左上角版本号，展开任意一条记录，查看当时改了什么。","以后看到「有新版」时，可以先看改动，再选「稍后再说」或刷新。","离线版也能查看下载时已有的更新记录。"]},{"version":"1.1.0","date":"2026-12-17","title":"更新提醒和播放位置恢复","notes":["网页发现新版时只在左上角提示，不会暂停播放或自动刷新。","点击「保存并刷新」后，重新选择原素材即可回到上次的播放位置。","时间轴和可用秒数统一显示两位小数，例如 02.60–04.10 秒。导出精度保持不变。"]},{"date":"2026-12-17","title":"兼容预览更新","notes":["遇到只有声音、没有画面的素材，可选择同名、等长的兼容视频。导出保留原片名。","修复切换「评级后自动下一条」后，I、O 快捷键偶尔失效的问题。","首页补充了复制表格和配合本地 Agent 自动填表的说明。"]},{"date":"2026-12-17","title":"首发版","notes":["可批量导入本地视频，按 A、B、C、D 评级，记录瑕疵和台词。","可在时间轴拖出多个可用片段，自动合计时长。","支持本地保存、切换批次和恢复草稿。已审结果可复制到飞书或导出 CSV。"]}]</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta name="description" content="素材审片台 【LanHuAJ】 · 面向 AIGC 审片人、制片人和视频测试人员。逐条评级、标记瑕疵和可用片段，自动将审核与测试结果整理成表格。支持复制到飞书或导出 CSV，自动填表请用网页版和团队的 Windows 填表助手。">
@@ -253,6 +253,13 @@ body.waiting main,body.waiting header :is(#open,.work,#counter,#saved,#export,#s
 #error button{height:34px;margin:4px}
 #error #previewHint{font-size:14px;line-height:1.7}
 
+#continueBatch[hidden],#sourceMessage:empty{display:none}
+#continueBatch:not([hidden])+#chooseFolder{background:#23282e;color:#e7edf4;border:1px solid #3a414b}
+#continueBatch:not([hidden])+#chooseFolder:hover{background:#2e353c}
+#dropZone #sourceMessage{margin:4px auto 10px;font-size:14px;line-height:1.6;color:var(--green)}
+.repair{font:inherit;text-decoration:underline;text-underline-offset:3px;color:var(--green);background:none;padding:2px}
+#welcome{justify-content:safe center}#dropZone{flex-shrink:0}#sourceHint{line-height:1.6}
+
 #sheetSettings[hidden],#sheetUi [hidden]{display:none!important}
 #sheetSettings{height:34px;margin-left:-7px;padding:0 8px;color:var(--green);background:#23332f;border-radius:5px;flex:none}
 #sheetUi{font-size:14px}
@@ -348,7 +355,7 @@ header h1{margin-right:0}
 <body class="waiting">
 <a href="#stage" class="skip">跳到视频</a>
 <header>
-<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看更新日志和版本">v1.3.4</button><span id="releaseNotice" role="status" aria-live="polite"></span>
+<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看更新日志和版本">v1.3.5</button><span id="releaseNotice" role="status" aria-live="polite"></span>
 <button id="open" class="light"><i data-icon="folder"></i>批次<span class="wide">管理</span></button>
 <label class="work">作品名称<input id="workName" list="works" placeholder="输入或选择作品" autocomplete="off" maxlength="80"><datalist id="works"></datalist></label>
 <div id="counter"><span id="progressLabel"></span><progress value="0" max="1"></progress></div>
@@ -376,9 +383,10 @@ header h1{margin-right:0}
   </div>
   <h2 id="startTitle">拖入视频，开始审片</h2>
   <p id="homeText">为 AIGC 审片人、制片人和视频测试人员设计。</p><p id="homeWorkflow">给视频评级，标记瑕疵和可用片段，自动生成审核表。</p>
-  <div class="startActions"><button class="primary" id="chooseFolder"><i data-icon="folder"></i>选择文件夹</button><button class="light" id="chooseFiles">选择视频</button></div>
+  <div class="startActions"><button class="primary" id="continueBatch" hidden>继续上次审核</button><button class="primary" id="chooseFolder"><i data-icon="folder"></i>选择文件夹</button><button class="light" id="chooseFiles">选择视频</button></div>
   <button id="history" hidden>历史批次</button><p id="resumeInfo" hidden></p>
-  <small>视频仅在本机播放，重新选择原文件可继续审核。</small>
+  <p id="sourceMessage" role="status"></p>
+  <small id="sourceHint">本地读取视频，审核进度保存在当前浏览器。</small>
   <small id="agentNote">可直接复制到飞书或导出 CSV。自动填表请用网页版和团队的 Windows 填表助手。</small>
  </div>
  <div class="hints"><span><kbd>空格</kbd> 播放 / 暂停</span><span><kbd>I</kbd><kbd>O</kbd> 标记区间</span><span><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 评级并切换</span></div>
@@ -535,12 +543,6 @@ workInput.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();w
 $('autoNext').checked=read('autoNext')!==false;
 $('confirm').hidden=$('autoNext').checked;
 $('autoNext').onchange=()=>{if(!keyboardFocus)$('autoNext').blur();write('autoNext',$('autoNext').checked);$('confirm').hidden=$('autoNext').checked;updateArrows()};
-function importFiles(input,target=null){
- const files=[...input].filter(f=>!f.name.startsWith('._')&&/\.(mp4|m4v|mov|webm|ogv|mkv|avi)$/i.test(f.name));
- if(!files.length)return tell('没有找到可用的视频文件');
- files.sort((a,b)=>(a.webkitRelativePath||a.name).localeCompare(b.webkitRelativePath||b.name,'zh-CN',{numeric:true}));
- loadBatch(files.map(f=>({name:f.name,path:f.webkitRelativePath||f.name,file:f})),target,nextIsNew&&!target);
-}
 const thumbs=new IntersectionObserver(entries=>{
  for(const e of entries){
    const el=e.target;
@@ -592,7 +594,7 @@ function go(i,autoplay,rebuild=false){
  $('number').textContent=String(i+1).padStart(2,'0')+' / '+items.length;
  $('jump').value=i;$('note').value=r.note;
  if(rebuild)renderList(true);else{labelRow(old);labelRow(i);scrollRow();updateArrows()}
- renderFields();syncTime();progress();
+ renderFields();syncTime();progress();savePosition(false);
 }
 function changed(){
  r.done=false;r.dirty=true;persist(items[pos]);labelRow(pos);progress();
@@ -1026,9 +1028,9 @@ function modal(title,html){
 $('close').onclick=()=>$('dialog').close();
 $('help').onclick=()=>modal('审片快捷键','<dl>'+
  [['空格','播放 / 暂停'],['←  /  →','切换素材，保留草稿'],['J  /  L','后退 / 前进 1 秒'],['I  /  O','标记入点 / 出点，可重复多次'],['Delete','删除选中的可用区间'],['Esc','取消正在拖动的区间'],['A  B  C  D','优质、可用、局部可用、不可用。默认评级即保存并换片'],['S','标记或取消最优，可选多条'],['1 – 6','切换对应的瑕疵标签'],['Enter','确定并播放下一条'],['F  /  Esc','切换 / 退出专注模式'],['M','静音 / 恢复声音']].map(([k,t])=>'<dt>'+k+'</dt><dd>'+t+'</dd>').join('')+
- '</dl><p>播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。标注和表格均使用实际秒数。</p><p>鼠标靠近画面左右边缘可翻看素材。点击上方文件名直接跳转。A、B、C 默认整段，局部可用请先填秒数再评级。可以只填可用秒数，也可以填开始和结束时间自动计算。鼠标停在「可用」或滑杆上，滚动滚轮即可调节，每格 0.1 秒，上增下减。在进度条上层空白处拖出可用区间。拖两端调整时间，拖中间移动整段。可添加多段，时长自动相加。下层白色进度条用于定位画面。</p><p>点「批次管理」保存并换批。同一浏览器再次打开这个页面，从「历史批次」选择原文件夹或原视频即可继续。请定期导出已确认的结果，清理浏览器数据会清除本地记录。</p>');
+ '</dl><p>播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。标注和表格均使用实际秒数。</p><p>鼠标靠近画面左右边缘可翻看素材。点击上方文件名直接跳转。A、B、C 默认整段，局部可用请先填秒数再评级。可以只填可用秒数，也可以填开始和结束时间自动计算。鼠标停在「可用」或滑杆上，滚动滚轮即可调节，每格 0.1 秒，上增下减。在进度条上层空白处拖出可用区间。拖两端调整时间，拖中间移动整段。可添加多段，时长自动相加。下层白色进度条用于定位画面。</p><p>在桌面版 Edge 或 Chrome 中选择文件夹，允许读取后，刷新可继续审核。权限到期时，点「继续上次审核」重新授权。可在「批次管理」中解除关联或保存并换批。请定期导出已确认的结果，清理浏览器数据会清除本地记录。</p>');
 body.ondragover=e=>e.preventDefault();
-body.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files)};
+
 $('meta').onclick=()=>{
  modal('素材信息','<p>请核对文件名推测出的编号。也可以从「批次管理」批量匹配飞书清单。</p>'+
  ['剧本 / 剧集','场次','内容组'].map((s,i)=>'<label>'+s+'<input id="field'+i+'"></label>').join('')+
@@ -1135,8 +1137,6 @@ let keyboardFocus=false;
 document.addEventListener('keydown',e=>{if(e.key==='Tab')keyboardFocus=true;else if(!['Enter',' '].includes(e.key))keyboardFocus=false},true);
 document.addEventListener('pointerdown',()=>keyboardFocus=false,true);
 
-$('chooseFolder').onclick=()=>$('folder').click();
-$('chooseFiles').onclick=()=>$('files').click();
 $('sync').onclick=()=>{exportsPanel();$('title').textContent='复制到飞书'};
 const historyKey='batch2:';
 const sessionFiles=new Map();
@@ -1174,6 +1174,7 @@ function persist(){
 }
 function showHome(){
  const all=batchList(),recent=all[0];
+ setHomeAction(recent);
  $('history').hidden=!recent;
  $('history').textContent='历史批次 · '+all.length;
  $('resumeInfo').hidden=!recent;
@@ -1189,7 +1190,7 @@ function oldBatchKeys(rows){
 function loadBatch(rows,target=null,forceNew=false){
  for(const x of rows)x.key=rowKey(x);
  if(target&&!matchesBatch(target,rows)){
-  $('batchMessage').textContent='这批素材不匹配。请用原来的方式重新选择同一批文件，已保存的记录未改动。';
+  linkStatus(mismatch,target);
   return;
  }
  if(active&&!persist())return window.alert('本地保存失败。请先导出审核结果，再清理不需要的历史批次或浏览器空间。');
@@ -1197,13 +1198,14 @@ function loadBatch(rows,target=null,forceNew=false){
  const previous=target??(forceNew?null:list.find(b=>matchesBatch(b,rows)));
  const legacy=oldBatchKeys(rows);
  const migrate=!previous&&!forceNew&&!!(legacy.title!=null||legacy.last);
- const fromFolder=!!rows[0].file.webkitRelativePath;
+ const fromFolder=rows[0].path!==rows[0].name;
  const origin=fromFolder?rows[0].path.split('/')[0]:rows[0].name.replace(/\.[^.]+$/,'');
  const number=Math.max(0,...list.map(b=>b.number||0))+1;
  const record=previous||{
    id:crypto.randomUUID(),number,label:'第 '+number+' 批 · '+origin,fromFolder,
    title:migrate?legacy.title||'':'',current:migrate?Math.max(0,rows.findIndex(x=>x.key===legacy.last)):0
  };
+ if(active)savePosition(true);
  finishDrag(false);$('dialog').close();v.pause();thumbs.disconnect();
  for(const old of items)URL.revokeObjectURL(old.url);
  rows.forEach((item,i)=>{
@@ -1227,9 +1229,13 @@ function loadBatch(rows,target=null,forceNew=false){
   for(const key of [legacy.key,'title:'+legacy.key,'lastReview',...rows.map(x=>'clip:'+x.key)])localStorage.removeItem(prefix+key);
  }
  if(previous&&!restoring)tell('已恢复 · '+batchProgress(record));
+ return record;
 }
 function exitBatch(save){
  if(save&&!persist())return window.alert('本地保存失败，请先导出结果并检查浏览器存储空间。');
+ if(save)savePosition(true);
+ ++opening;linkStatus('');
+ try{sessionStorage.removeItem(resumeKey)}catch{}
  $('dialog').close();finishDrag(false);cinema(false);thumbs.disconnect();
  v.pause();v.removeAttribute('src');v.load();
  for(const x of items)URL.revokeObjectURL(x.url);
@@ -1241,14 +1247,16 @@ function chooseBatch(b){
  if(active?.id===b.id){$('dialog').close();return}
  const inMemory=sessionFiles.get(b.id);
  if(inMemory)return loadBatch(inMemory.map(x=>({...x})),b);
- pickerTarget=b;
- $(b.fromFolder?'folder':'files').click();
+ return reopenFiles(b);
 }
 function deleteBatch(b){
  const msg='删除「'+batchName(b)+'」的全部审核记录？\n'+batchProgress(b)+' 条。评级、备注和草稿将从本机清除，无法撤销。原视频和其他批次不受影响。';
  if(!window.confirm(msg))return;
  try{localStorage.removeItem(prefix+historyKey+b.id)}
  catch{return window.alert('删除失败，请检查浏览器的本地存储权限。')}
+ ++opening;linkStatus('');
+ sources('delete',b.id).catch(()=>{});
+ try{localStorage.removeItem(prefix+'position:'+b.id);if(tabPoint()?.id===b.id)sessionStorage.removeItem(resumeKey)}catch{}
  sessionFiles.delete(b.id);previewFiles.delete(b.id);
  if(active?.id===b.id)exitBatch(false);
  else if(active||batchList().length)batchPanel();
@@ -1260,13 +1268,14 @@ function batchPanel(){
  if(active)history.unshift(active);
  modal(active?'批次管理':'历史批次',
   '<section class="batchPanel">'+(active?'<div class="actions"><button id="switchBatch" class="primary">保存并换批</button><button id="map" class="light">匹配飞书清单</button></div>':'')+
-  '<p id="batchMessage" role="status">进度保存在本机浏览器。重新打开后，继续审核需选择原文件夹或原视频。导出已审结果无需重选。</p><div id="batchList"></div></section>');
+  '<p id="batchMessage" role="status">已关联的批次可直接继续。解除关联会保留标注和原视频。</p><div id="batchList"></div></section>');
  if(active){
   $('switchBatch').onclick=()=>exitBatch(true);
   $('map').onclick=mapPanel;
  }
  for(const b of history){
   const card=document.createElement('article'), isCurrent=b.id===active?.id;
+  card.dataset.id=b.id;
   const label=document.createElement('strong'),meta=document.createElement('div');
   label.textContent=(isCurrent?'当前 · ':'')+batchName(b);
   label.title=label.textContent;
@@ -1286,6 +1295,7 @@ function batchPanel(){
   controls.append(resume,download,rename,remove);
   card.append(label,meta,controls);$('batchList').append(card);
  }
+ showLinks($('batchList'));
 }
 $('history').onclick=$('open').onclick=batchPanel;
 $('reopen').onclick=()=>exitBatch(true);
@@ -1301,11 +1311,8 @@ $('dialog').addEventListener('close',()=>{pickerTarget=null});
 window.addEventListener('storage',e=>{
  if(active&&e.key===prefix+historyKey+active.id&&e.newValue===null){
   exitBatch(false);tell('这批记录已在另一个标签页删除');
- }else if(!active)showHome();
+ }else if(!active&&(!e.key||e.key.startsWith(prefix+historyKey)))showHome();
 });
-showHome();
-
-
 
 body.addEventListener('dragover',()=>$('dropZone').classList.add('over'));
 for(const type of ['dragleave','drop'])body.addEventListener(type,()=>$('dropZone').classList.remove('over'));
@@ -1389,7 +1396,7 @@ function drawRelease(){
  $('refreshApp').textContent=active?'保存并刷新':'刷新到新版';
  if(ready){
   releaseMessage('当前版本 v'+currentRelease+'。'+(active?
-    '可以继续审片。选择刷新会先保存草稿和播放位置。刷新后请重新选择原素材，兼容预览也需重新选择。':
+    '可以继续审片。选择刷新会先保存草稿和播放位置。已关联的素材会尝试自动恢复。权限到期时请允许读取，兼容预览需要重选。':
     '刷新后保留本浏览器的历史批次和草稿。'));
  }else if(!webRelease){
   releaseMessage('这是离线版。请从工作台网站下载新版，替换原位置的 HTML 前请先导出记录。');
@@ -1444,7 +1451,8 @@ $('refreshApp').onclick=()=>{
 };
 function restoreCheckpoint(record,rows){
  try{
-  const point=JSON.parse(sessionStorage.getItem(resumeKey));
+  const tab=tabPoint();
+  const point=tab?.id===record.id?tab:read('position:'+record.id);
   if(!point||point.id!==record.id||rows[record.current]?.key!==point.key)return false;
   rows[record.current].resumeTime=point.time;
   return true;
@@ -1456,7 +1464,7 @@ function restoreTime(){
  v.pause();
  v.currentTime=Math.min(item.resumeTime,Number.isFinite(v.duration)?v.duration:item.resumeTime);
  delete item.resumeTime;
- try{sessionStorage.removeItem(resumeKey)}catch{}
+ savePosition(false);
  tell('已恢复草稿和播放位置，按空格继续');
 }
 v.addEventListener('loadeddata',restoreTime);
@@ -1472,6 +1480,24 @@ if(webRelease){
  document.addEventListener('visibilitychange',()=>checkRelease());
  window.addEventListener('online',()=>checkRelease(true));
 }
+
+
+// Each tab resumes its own batch. A separate bookmark supports the history list.
+function tabPoint(){
+ try{return JSON.parse(sessionStorage.getItem(resumeKey))}catch{return null}
+}
+function savePosition(archive){
+ const item=items[pos];
+ if(!active||!item||v.src!==item.url)return;
+ const time=item.resumeTime??(v.currentTime||0);
+ const value=JSON.stringify({id:active.id,key:item.key,time});
+ try{sessionStorage.setItem(resumeKey,value)}catch{}
+ if(archive)try{localStorage.setItem(prefix+'position:'+active.id,value)}catch{}
+}
+window.addEventListener('pagehide',()=>savePosition(true));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)savePosition(true)});
+v.addEventListener('seeked',()=>savePosition(false));
+v.addEventListener('pause',()=>savePosition(false));
 
 // Web interface only. Job execution stays in the privately distributed team helper.
 (()=>{
@@ -1619,6 +1645,222 @@ if(webRelease){
  action.onclick=()=>openPanel(fast);
  update();
 })();
+
+// Only read handles are stored here. Video bytes stay in the user's files.
+let sourceDB, opening=0;
+const videoName=name=>!name.startsWith('._')&&/\.(mp4|m4v|mov|webm|ogv|mkv|avi)$/i.test(name);
+const hasFolderPicker=typeof window.showDirectoryPicker==='function';
+const mismatch='素材不匹配。请检查文件名、大小和修改时间，或选回原文件夹。已保存的标注未改动。';
+async function sources(method,...args){
+ if(!sourceDB)sourceDB=new Promise((resolve,reject)=>{
+  const request=indexedDB.open(prefix+'sources',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('links');
+  request.onerror=request.onblocked=()=>reject(Error('storage'));
+  request.onsuccess=()=>{
+   const db=request.result;
+   db.onversionchange=()=>{db.close();sourceDB=null};
+   resolve(db);
+  };
+ });
+ const db=await sourceDB;
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('links',method.startsWith('get')?'readonly':'readwrite');
+  const request=tx.objectStore('links')[method](...args);
+  tx.oncomplete=()=>resolve(request.result);
+  tx.onabort=tx.onerror=()=>reject(Error('storage'));
+ });
+}
+function linkStatus(message,repair=null){
+ const inPanel=$('dialog').open&&$('batchMessage');
+ const out=inPanel||$('sourceMessage');
+ out.textContent=message;
+ if(repair){
+  const b=btn('重新选择',()=>pickLocal(repair.fromFolder,repair));
+  b.className='repair';
+  out.append(' ',b);
+ }
+ if(!inPanel&&active&&message)tell(message);
+}
+function setHomeAction(recent){
+ const resume=$('continueBatch');
+ resume.hidden=nextIsNew||!recent;
+ if(!resume.hidden){
+  resume.textContent='继续上次审核';
+  resume.onclick=()=>chooseBatch(recent);
+ }
+ $('sourceHint').textContent=hasFolderPicker?
+  '文件夹只读，支持在本机记住位置。视频不会上传。':
+  '当前浏览器需重选原素材。推荐用桌面版 Edge 或 Chrome 记住文件夹。';
+}
+function rememberSource(id,handles){
+ sources('put',handles,id).then(()=>{
+  if(!read(historyKey+id))return sources('delete',id);
+  if(active?.id===id)tell('已在本机记住素材位置，刷新可继续');
+ }).catch(()=>{if(active?.id===id)tell('无法记住素材位置，下次需重选原素材')});
+}
+async function showLinks(list){
+ const ids=await sources('getAllKeys').catch(()=>[]);
+ if(!list.isConnected)return;
+ for(const card of list.children){
+  const id=card.dataset.id;
+  if(!ids.includes(id))continue;
+  card.querySelector('div').append(' · 已关联');
+  const unlink=btn('解除关联',async()=>{
+   if(!window.confirm('取消记住这批素材的位置？审核记录和原视频都会保留，下次需要重新选择素材。'))return;
+   try{
+    ++opening;
+    await sources('delete',id);
+    sessionFiles.delete(id);
+    if(list.isConnected){batchPanel();linkStatus('已解除关联。记录和原视频已保留。')}
+   }catch{linkStatus('无法解除关联，请检查浏览器存储设置。')}
+  });
+  card.querySelector('.removeBatch').before(unlink);
+ }
+}
+function inputPicker(folder,b){
+ pickerTarget=b;
+ $(folder?'folder':'files').click();
+}
+async function pickLocal(folder,b=null){
+ const token=++opening;
+ linkStatus('');
+ if(folder?!hasFolderPicker:!window.showOpenFilePicker)return inputPicker(folder,b);
+ let roots;
+ try{
+  roots=folder?[await window.showDirectoryPicker({id:'clip-folder',mode:'read'})]:
+   await window.showOpenFilePicker({id:'clip-files',multiple:true,types:[{description:'视频',accept:{'video/*':['.mp4','.m4v','.mov','.webm','.ogv','.mkv','.avi']}}]});
+ }catch(e){
+  if(token!==opening||e.name==='AbortError')return;
+  return inputPicker(folder,b);
+ }
+ if(token===opening)await importHandles(roots,b,token,true);
+}
+async function collectFolder(dir,base,out,token){
+ for await(const entry of dir.values()){
+  if(token!==opening)return;
+  const path=base+'/'+entry.name;
+  if(entry.kind==='directory')await collectFolder(entry,path,out,token);
+  else if(videoName(entry.name))out.push({handle:entry,path});
+ }
+}
+// Open only the saved relative paths on resume. Extra videos belong to a new import.
+async function readHandles(roots,b,token){
+ const files=[];
+ const dir=roots.length===1&&roots[0].kind==='directory'?roots[0]:null;
+ if(dir&&b){
+  const dirs=new Map([[dir.name,dir]]);
+  for(const row of b.rows){
+   if(token!==opening)return [];
+   const [path]=JSON.parse(row.key);
+   const parts=path.split('/'),name=parts.pop();
+   let base=parts.shift(),parent=dirs.get(base);
+   if(!parent||name!==row.name||!videoName(name))throw Error('mismatch');
+   for(const sub of parts){
+    base+='/'+sub;
+    if(!dirs.has(base))dirs.set(base,await parent.getDirectoryHandle(sub));
+    parent=dirs.get(base);
+   }
+   files.push({parent,name,path});
+  }
+ }else if(dir)await collectFolder(dir,dir.name,files,token);
+ else for(const root of roots){
+  if(root.kind!=='file')throw Error('multi-folder');
+  if(videoName(root.name))files.push({handle:root,path:root.name});
+ }
+ const rows=[];
+ for(let i=0;i<files.length;i+=12){
+  if(token!==opening)return [];
+  const group=await Promise.all(files.slice(i,i+12).map(async entry=>{
+   const handle=entry.handle||await entry.parent.getFileHandle(entry.name);
+   const file=await handle.getFile();
+   return {file,path:entry.path,name:file.name};
+  }));
+  rows.push(...group);
+ }
+ return rows;
+}
+function openRows(rows,b=null,roots=null){
+ if(!rows.length)return linkStatus('没有找到可用的视频文件。');
+ rows.sort((a,b)=>a.path.localeCompare(b.path,'zh-CN',{numeric:true}));
+ if(b){
+  const current=read(historyKey+b.id);
+  if(!current)return linkStatus('这批记录已不存在，请刷新历史批次。');
+  b=current;
+  const byKey=new Map(rows.map(x=>[rowKey(x),x]));
+  if(byKey.size===rows.length&&new Set(b.rows.map(row=>row.key)).size===b.rows.length)rows=b.rows.map(row=>byKey.get(row.key));
+  if(rows.some(x=>!x)||!matchesBatch(b,rows.map(x=>({key:rowKey(x)}))))return linkStatus(mismatch,b);
+ }
+ linkStatus('');
+ const record=loadBatch(rows,b,nextIsNew&&!b);
+ if(record&&roots&&canStore)rememberSource(record.id,roots);
+}
+function importFiles(input,target=null){
+ ++opening;
+ openRows([...input].filter(f=>videoName(f.name)).map(file=>({file,name:file.name,path:file.webkitRelativePath||file.name})),target);
+}
+async function importHandles(roots,b,token,newLink=false){
+ roots=roots.filter(h=>h.kind==='directory'||videoName(h.name));
+ if(!roots.length)return linkStatus('没有找到可用的视频文件。');
+ linkStatus(b?'正在恢复本地素材…':'正在读取本地视频…');
+ try{
+  const rows=await readHandles(roots,b,token);
+  if(token===opening)openRows(rows,b,newLink?roots:null);
+ }catch(e){
+  if(token!==opening)return;
+  if(e.message==='multi-folder')return linkStatus('请每次拖入一个文件夹。');
+  if(e.name==='NotFoundError'||e.message==='mismatch')return linkStatus('原素材已移动、改名或缺失。请检查原文件夹，已保存的标注未改动。',b);
+  linkStatus('无法读取本地素材，请检查访问权限。标注仍保存在本机。',b);
+ }
+}
+async function reopenFiles(b,automatic=false){
+ const token=++opening;
+ const roots=await sources('get',b.id).catch(()=>null);
+ if(token!==opening)return;
+ if(!roots?.length){
+  if(automatic)return linkStatus(b.fromFolder&&hasFolderPicker?'点击「继续上次审核」选一次原文件夹，之后可自动恢复。':'点击「继续上次审核」重新选择原素材。');
+  return pickLocal(b.fromFolder,b);
+ }
+ try{
+  for(const handle of roots){
+   if(token!==opening)return;
+   const state=await handle.queryPermission({mode:'read'});
+   if(state==='granted')continue;
+   if(automatic)return linkStatus('请点「继续上次审核」允许读取原素材，无需重新查找。');
+   if(token!==opening)return;
+   if(await handle.requestPermission({mode:'read'})!=='granted'){
+    return linkStatus('未获得读取权限，原有记录已保留。',b);
+   }
+  }
+  if(token===opening)await importHandles(roots,b,token);
+ }catch{
+  if(token===opening)linkStatus('读取权限已失效。请重新允许访问或选回原素材。',b);
+ }
+}
+$('chooseFolder').onclick=()=>pickLocal(true);
+$('chooseFiles').onclick=()=>pickLocal(false);
+body.ondrop=async e=>{
+ e.preventDefault();
+ const token=++opening;
+ const files=[...e.dataTransfer.files],entries=[...e.dataTransfer.items].filter(x=>x.kind==='file');
+ if(entries.length&&entries.every(x=>x.getAsFileSystemHandle)){
+  const roots=await Promise.all(entries.map(x=>x.getAsFileSystemHandle())).catch(()=>null);
+  if(token!==opening)return;
+  if(roots?.every(Boolean))return importHandles(roots,null,token,true);
+ }
+ if(files.length)importFiles(files);
+};
+$('dialog').addEventListener('close',()=>{++opening});
+$('history').addEventListener('click',()=>{++opening;linkStatus('')});
+$('releaseButton').addEventListener('click',()=>{++opening;linkStatus('')});
+showHome();
+const lastPoint=tabPoint();
+const pendingBatch=lastPoint&&read(historyKey+lastPoint.id);
+if(pendingBatch){
+ setHomeAction(pendingBatch);
+ $('resumeInfo').textContent='上次  '+batchName(pendingBatch)+'　'+batchProgress(pendingBatch);
+ reopenFiles(pendingBatch,true);
+}
+
 
 </script>
 </body></html>
