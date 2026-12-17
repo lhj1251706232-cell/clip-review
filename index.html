@@ -2,11 +2,11 @@
 <html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.2.0">
-<script id="releaseData" type="application/json">[{"version":"1.2.0","date":"2026-12-17","title":"版本更新日志","notes":["点击左上角版本号，展开任意一条记录，查看当时改了什么。","以后看到「有新版」时，可以先看改动，再选「稍后再说」或刷新。","离线版也能查看下载时已有的更新记录。"]},{"version":"1.1.0","date":"2026-12-17","title":"更新提醒和播放位置恢复","notes":["网页发现新版时只在左上角提示，不会暂停播放或自动刷新。","点击「保存并刷新」后，重新选择原素材即可回到上次的播放位置。","时间轴和可用秒数统一显示两位小数，例如 02.60–04.10 秒。导出精度保持不变。"]},{"date":"2026-12-17","title":"兼容预览更新","notes":["遇到只有声音、没有画面的素材，可选择同名、等长的兼容视频。导出保留原片名。","修复切换「评级后自动下一条」后，I、O 快捷键偶尔失效的问题。","首页补充了复制表格和配合本地 Agent 自动填表的说明。"]},{"date":"2026-12-17","title":"首发版","notes":["可批量导入本地视频，按 A、B、C、D 评级，记录瑕疵和台词。","可在时间轴拖出多个可用片段，自动合计时长。","支持本地保存、切换批次和恢复草稿。已审结果可复制到飞书或导出 CSV。"]}]</script>
+<meta name="app-version" content="1.3.0">
+<script id="releaseData" type="application/json">[{"version":"1.3.0","date":"2026-12-17","title":"飞书快速填表（团队版）","notes":["网页版点「飞书填表」，输入团队助手的配对码和指定子表链接，先预览再确认。助手由团队单独分发。","确认时可开启「一键填表」，后续点击会直接写入同一子表。点旁边的下拉箭头可关闭或断开。","只处理已确认的标注，跳过已有不同内容的行，不上传原视频。手动复制和 CSV 仍在「导出结果」里。"]},{"version":"1.2.0","date":"2026-12-17","title":"版本更新日志","notes":["点击左上角版本号，展开任意一条记录，查看当时改了什么。","以后看到「有新版」时，可以先看改动，再选「稍后再说」或刷新。","离线版也能查看下载时已有的更新记录。"]},{"version":"1.1.0","date":"2026-12-17","title":"更新提醒和播放位置恢复","notes":["网页发现新版时只在左上角提示，不会暂停播放或自动刷新。","点击「保存并刷新」后，重新选择原素材即可回到上次的播放位置。","时间轴和可用秒数统一显示两位小数，例如 02.60–04.10 秒。导出精度保持不变。"]},{"date":"2026-12-17","title":"兼容预览更新","notes":["遇到只有声音、没有画面的素材，可选择同名、等长的兼容视频。导出保留原片名。","修复切换「评级后自动下一条」后，I、O 快捷键偶尔失效的问题。","首页补充了复制表格和配合本地 Agent 自动填表的说明。"]},{"date":"2026-12-17","title":"首发版","notes":["可批量导入本地视频，按 A、B、C、D 评级，记录瑕疵和台词。","可在时间轴拖出多个可用片段，自动合计时长。","支持本地保存、切换批次和恢复草稿。已审结果可复制到飞书或导出 CSV。"]}]</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
-<meta name="description" content="素材审片台 【LanHuAJ】 · 面向 AIGC 审片人、制片人和视频测试人员。逐条评级、标记瑕疵和可用片段，自动将审核与测试结果整理成表格。支持复制到飞书或导出 CSV，自动写入飞书需配合本地 Agent 和填表插件。">
+<meta name="description" content="素材审片台 【LanHuAJ】 · 面向 AIGC 审片人、制片人和视频测试人员。逐条评级、标记瑕疵和可用片段，自动将审核与测试结果整理成表格。支持复制到飞书或导出 CSV，自动填表请用网页版和团队的 Windows 填表助手。">
 <meta name="author" content="LanHuAJ"><title>素材审片台 【LanHuAJ】</title>
 <link rel="icon" href="data:,">
 <style>
@@ -250,6 +250,25 @@ body.waiting main,body.waiting header :is(#open,.work,#counter,#saved,#export,#s
 #error button{height:34px;margin:4px}
 #error #previewHint{font-size:14px;line-height:1.7}
 
+#sheetSettings[hidden],#sheetUi [hidden]{display:none!important}
+#sheetSettings{height:34px;margin-left:-7px;padding:0 8px;color:var(--green);background:#23332f;border-radius:5px;flex:none}
+#sheetUi{font-size:14px}
+#sheetUi p,#sheetUi label{font-size:14px;line-height:1.55}
+#sheetUi small{display:block;margin:12px 0 0;font-size:13px;line-height:1.55}
+#sheetInfo{color:var(--green);font-weight:600;overflow-wrap:anywhere}
+#sheetUi #sheetMessage{position:sticky;bottom:0;margin:8px 0 0;color:var(--green);background:var(--bg);padding:6px 0;overflow-wrap:anywhere}
+#sheetUi #sheetMessage:empty{display:none}
+#sheetUi #sheetMessage.sheetWarn{color:#ffc383}
+#sheetUi #sheetDestination{overflow-wrap:anywhere;color:#c9dfe9}
+#sheetUi #sheetUnpair{padding:4px 8px;font-size:13px;height:30px}
+#sheetUi #previewRows{max-height:24dvh}
+#sheetUi #previewRows:not(:empty){border-block:1px solid #383d48}
+#sheetUi label:has(input[type=checkbox]){display:flex;align-items:center;gap:6px}
+#sheetUi input[type=checkbox]{flex:none;margin:0}
+#sheetUi #sheetControls[inert]{opacity:.66}
+#dialog:has(#sheetUi){width:min(575px,94vw);max-height:92dvh}
+@media(max-width:730px){#sheetSettings{margin-left:-2px;padding:0 4px}header #sync{padding-inline:6px}header:has(#sheetSettings:not([hidden])) #help{display:none}}
+
 #history[hidden],#resumeInfo[hidden]{display:none}
 #history{margin:0 auto 10px;color:var(--green);padding:5px 12px;font-size:15px}
 #history:hover{background:#223934}
@@ -326,7 +345,7 @@ header h1{margin-right:0}
 <body class="waiting">
 <a href="#stage" class="skip">跳到视频</a>
 <header>
-<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看更新日志和版本">v1.2.0</button><span id="releaseNotice" role="status" aria-live="polite"></span>
+<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看更新日志和版本">v1.3.0</button><span id="releaseNotice" role="status" aria-live="polite"></span>
 <button id="open" class="light"><i data-icon="folder"></i>批次<span class="wide">管理</span></button>
 <label class="work">作品名称<input id="workName" list="works" placeholder="输入或选择作品" autocomplete="off" maxlength="80"><datalist id="works"></datalist></label>
 <div id="counter"><span id="progressLabel"></span><progress value="0" max="1"></progress></div>
@@ -357,7 +376,7 @@ header h1{margin-right:0}
   <div class="startActions"><button class="primary" id="chooseFolder"><i data-icon="folder"></i>选择文件夹</button><button class="light" id="chooseFiles">选择视频</button></div>
   <button id="history" hidden>历史批次</button><p id="resumeInfo" hidden></p>
   <small>视频仅在本机播放，重新选择原文件可继续审核。</small>
-  <small id="agentNote">可直接复制到飞书或导出 CSV。自动写入飞书需配合本地 Agent 和填表插件。</small>
+  <small id="agentNote">可直接复制到飞书或导出 CSV。自动填表请用网页版和团队的 Windows 填表助手。</small>
  </div>
  <div class="hints"><span><kbd>空格</kbd> 播放 / 暂停</span><span><kbd>I</kbd><kbd>O</kbd> 标记区间</span><span><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 评级并切换</span></div>
 </section>
@@ -1423,6 +1442,153 @@ if(webRelease){
  document.addEventListener('visibilitychange',()=>checkRelease());
  window.addEventListener('online',()=>checkRelease(true));
 }
+
+// Web interface only. Job execution stays in the privately distributed team helper.
+(()=>{
+ const allowed=location.origin==='https://lhj1251706232-cell.github.io'&&location.pathname.startsWith('/clip-review/')&&window.top===window;
+ if(!allowed)return;
+ const action=$('sync'),settings=btn('▾',()=>openPanel(false));
+ settings.id='sheetSettings';settings.title='飞书填表设置';settings.setAttribute('aria-label',settings.title);
+ action.after(settings);
+ let session=null,fast=false,running=false;
+ function update(){
+  action.textContent=fast?'一键填表':'飞书填表';
+  action.title=fast?'填写已绑定的子表 · '+session.target.url:'连接团队助手，按文件名批量填写飞书电子表格';
+  settings.hidden=!fast;
+ }
+ function reset(){fast=false;session=null;update()}
+ function status(s,error=false){
+  $('sheetMessage').textContent=s;$('sheetMessage').className=error?'sheetWarn':'';
+ }
+ function lock(on){
+  running=on;$('close').disabled=on;
+  $('sheetControls').inert=on;
+  $('dialog').oncancel=e=>{if(running)e.preventDefault()};
+ }
+ async function send(path,data){
+  const address='http://127.0.0.1:29498/'+path;
+  const headers={'Content-Type':'application/json'};
+  if(session)headers.Authorization='Bearer '+session.token;
+  let reply;
+  const abort=new AbortController(),timeout=path==='pair'?setTimeout(()=>abort.abort(),60000):null;
+  try{
+   const res=await fetch(address,{method:'POST',mode:'cors',credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',headers,body:JSON.stringify(data),signal:abort.signal});
+   reply=await res.json();
+  }catch{
+   throw Error('未能连接填表助手。请先在本机启动团队包中的助手，并允许本站访问本地网络。');
+  }finally{clearTimeout(timeout)}
+  if(reply.error)throw Error(reply.error);
+  return reply;
+ }
+ function openPanel(quick=false){
+  if(running)return;
+  if(session&&session.until<Date.now()){reset();quick=false}
+  const rows=table('nine').slice(1),title=workInput.value.trim(),dialog=$('dialog');
+  const batchId=active?.id;
+  const job={title,rows};
+  const sameBatch=()=>active?.id===batchId&&JSON.stringify(table('nine').slice(1))===JSON.stringify(rows);
+  modal('飞书快速填表',`
+  <section id="sheetUi">
+   <p id="sheetInfo"></p>
+   <div id="sheetControls">
+    <div id="sheetSetup">
+     <p>解压团队包，在 Windows 双击「启动填表助手.cmd」，并在 Ego Lite 中登录飞书。首次连接时请允许本地网络访问。</p>
+     <label>助手配对码<input id="sheetCode" type="password" inputmode="numeric" maxlength="8" placeholder="助手窗口的 8 位数字" autocomplete="off"></label>
+     <label>飞书电子表格链接<input type="url" id="sheetURL" autocomplete="off" placeholder="粘贴指定子表的链接，包含 sheet="></label>
+     <div class="bounds"><label>首行<input id="sheetFirst" type="number" value="13" min="1" max="99999"></label>
+     <label>末行<input id="sheetLast" type="number" value="412" min="1" max="99999"></label></div>
+     <label><input id="sheetAppend" type="checkbox"> 未匹配时，在范围内的末尾空行新增</label>
+    </div>
+    <div id="sheetLinked" hidden><p id="sheetDestination"></p><button id="sheetUnpair" class="light">断开并重新设置</button></div>
+    <p>仅发送已确认行，不上传视频。按 E 列文件名匹配，填入 A 列作品名和 F–J 列标注。跳过已有不同标注的行。新增时同时填 B、C、E 列，保留 D 列。</p>
+    <div id="previewRows"></div>
+    <label id="sheetFastLabel" hidden><input id="sheetFast" type="checkbox"> 确认后，本页后续点击「一键填表」直接写入此子表</label>
+    <div class="actions"><button id="sheetPreview" class="primary">连接并预览</button>
+     <button id="sheetCommit" class="primary" hidden>确认写入</button>
+     <button id="sheetBack" class="light" hidden>返回</button>
+     <button id="sheetCopy" class="light">复制或导出 CSV</button></div>
+   </div>
+   <p role="status" id="sheetMessage"></p>
+   <small>请核对行号，避开表头、示例、合计及公式。先关闭表格筛选，处理时请勿操作剪贴板或切换子表。写入中断后请核对结果，已写入的单元格不会自动回滚。</small>
+  </section>`);
+  $('sheetInfo').textContent=(title||'未填写作品名称')+'  ·  已确认 '+rows.length+' 条';
+  const check=$('sheetPreview'),write=$('sheetCommit'),back=$('sheetBack'),list=$('previewRows'),enable=$('sheetFast');
+  let previewId='',count=0;
+  function linked(){
+   $('sheetSetup').hidden=!!session;$('sheetLinked').hidden=!session;
+   if(session){
+    const target=session.target;
+    $('sheetDestination').textContent=target.url+' · 第 '+target.start+'–'+target.end+' 行 · '+(target.append?'可新增空行':'仅匹配已有文件名');
+   }
+   check.textContent=session?'读取并预览':'连接并预览';
+   check.disabled=!rows.length;
+   if(!rows.length)status('还没有已确认的标注，请先给视频评级。',true);
+   $('sheetFastLabel').hidden=!fast;
+   enable.checked=fast;
+  }
+  linked();
+  enable.onchange=()=>{if(!enable.checked&&fast){fast=false;update();status('一键填表已关闭。下次先预览，再确认。')}};
+  $('sheetCopy').onclick=()=>{dialog.oncancel=null;exportsPanel()};
+  $('sheetUnpair').onclick=async()=>{
+   lock(true);
+   try{await send('disconnect',{})}catch{}
+   finally{reset();$('sheetCode').value='';$('sheetURL').value='';lock(false);back.click();status('已断开。更换子表或范围前，请重启助手获取新配对码。')}
+  };
+  back.onclick=()=>{previewId='';list.replaceChildren();write.hidden=back.hidden=true;check.hidden=false;linked();status('')};
+  function line(s,skip=false){const el=document.createElement('div');el.textContent=s;if(skip)el.className='excluded';list.append(el)}
+  async function commit(){
+   if(!previewId||!session||!sameBatch())throw Error('当前批次或标注已变化，请重新预览。');
+   const id=previewId;previewId='';write.hidden=true;
+   status('正在复核并写入，请保留助手窗口。');
+   const result=await send('commit',{id});
+   fast=enable.checked;update();
+   status('已写入 '+count+' 条，回读核对 '+result.cells+' 格。'+(fast?'本页一键填表已开启。':''));
+   back.hidden=false;back.textContent='返回设置';$('sheetFastLabel').hidden=!fast;
+  }
+  async function run(instant){
+   if(running||!rows.length)return;
+   lock(true);list.replaceChildren();previewId='';
+   try{
+    if(!session){
+     const code=$('sheetCode').value.trim(),url=$('sheetURL').value.trim(),start=Number($('sheetFirst').value),end=Number($('sheetLast').value);
+     if(!/^\d{8}$/.test(code))throw Error('请填写助手窗口显示的 8 位配对码。');
+     if(!url)throw Error('请指定目标子表链接。');
+     status('正在连接这台电脑上的填表助手…');
+     session=await send('pair',{code,url,start,end,append:$('sheetAppend').checked});
+     $('sheetCode').value='';linked();
+    }
+    status('正在读取并匹配指定子表，请勿操作剪贴板。');
+    const info=await send('preview',job);
+    if(!sameBatch())throw Error('批次或标注已变化，请重新预览。');
+    previewId=info.id;count=info.changed;
+    const seconds=new Map(rows.map(row=>[row[3],row[7]]));
+    for(const x of info.lines)line('第 '+x.row+' 行 · '+x.action+' · '+x.grade+' · '+seconds.get(x.name)+' 秒 · '+x.name);
+    for(const x of info.excluded)line('跳过 · '+x.reason+' · '+x.name,true);
+    check.hidden=true;back.hidden=false;
+    status('待写 '+count+' 条，内容相同 '+(info.lines.length-count)+' 条，跳过 '+info.excluded.length+' 条。');
+    if(!previewId)return;
+    if(instant&&fast){await commit();return}
+    $('sheetFastLabel').hidden=false;write.hidden=false;write.textContent='确认写入 '+count+' 条';
+   }catch(e){
+    if(/连接已失效/.test(e.message)){reset();linked()}
+    status(e.message+(instant?' 请核对目标表后再试。':''),true);
+    if(instant){fast=false;enable.checked=false;update();$('sheetFastLabel').hidden=true}
+   }finally{lock(false)}
+  }
+  check.onclick=()=>run(false);
+  write.onclick=async()=>{
+   if(running)return;
+   lock(true);
+   try{await commit()}catch(e){status(e.message+' 请核对已写入的行，重新预览。',true)}
+   finally{lock(false)}
+  };
+  if(quick&&fast&&rows.length)run(true);
+ }
+ document.addEventListener('drop',e=>{if(running||$('sheetUi')&&$('dialog').open){e.preventDefault();e.stopImmediatePropagation()}},true);
+ window.addEventListener('beforeunload',e=>{if(running){e.preventDefault();e.returnValue=''}});
+ action.onclick=()=>openPanel(fast);
+ update();
+})();
 
 </script>
 </body></html>
