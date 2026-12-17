@@ -2,6 +2,7 @@
 <html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
+<meta name="app-version" content="1.1.0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta name="description" content="素材审片台 【LanHuAJ】 · 面向 AIGC 审片人、制片人和视频测试人员。逐条评级、标记瑕疵和可用片段，自动将审核与测试结果整理成表格。支持复制到飞书或导出 CSV，自动写入飞书需配合本地 Agent 和填表插件。">
@@ -269,12 +270,39 @@ dialog:has(.batchPanel){width:min(560px,96vw)}
 .byline{font-size:12px;font-weight:500;color:#84d9c3;letter-spacing:.035em;margin:2px 0 0 -5px;line-height:1.15}
 @media(max-width:700px){.byline{font-size:11px;letter-spacing:0}}
 
+header h1{margin-right:0}
+#releaseButton{flex:none;min-width:58px;min-height:25px;padding:0 5px;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:#b4bfcb;background:#20242a;border:1px solid #363c45;border-radius:6px;white-space:nowrap}
+#releaseButton:hover{background:#303640;color:white}
+#releaseButton.newRelease{background:#473821;color:#ffda93;border-color:#806131}
+#releaseStatus{font-size:15px;line-height:1.75;margin-block:16px}
+#releasePanel{padding-top:22px}
+#releasePanel .actions{justify-content:flex-end}
+#releasePanel h2{font-size:18px}
+#refreshApp[hidden]{display:none}
+#releaseNotice{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ranges .interval span{letter-spacing:-.2px;text-overflow:clip}
+@container (max-width:106px){#ranges .interval span{font-size:11px;letter-spacing:-.55px}}
+@container (max-width:93px){#ranges .interval span{display:none}}
+#cuts button{font-variant-numeric:tabular-nums;white-space:nowrap}
+#cuts button:first-child{padding-right:2px}
+#timeTip{font-variant-numeric:tabular-nums}
+.timeDigits{display:inline-grid;place-items:center;position:relative}
+.timeDigits input,.timeDigits .displayTime{grid-area:1/1}
+.timeDigits .displayTime{font:14px/1.3 Consolas,monospace;color:white;pointer-events:none}
+#totalBox .displayTime{font-weight:600;color:var(--green)}
+.times .timeDigits input:not(:focus):has(+ .displayTime:not(:empty)),#totalBox .timeDigits input:not(:focus):has(+ .displayTime:not(:empty)){color:transparent!important;-webkit-text-fill-color:transparent}
+.timeDigits input:focus+.displayTime{visibility:hidden}
+@media(max-width:800px){.timeDigits .displayTime{font-size:13px}}
+@media(min-width:921px) and (max-width:1100px){#counter progress{display:none}header{gap:5px}header .light{padding-inline:8px}}
+@media(max-width:740px){header{gap:4px}#releaseButton{font-size:11px;min-width:49px;padding:0 2px}}
+@media(max-width:475px){header h1 svg{display:none}header .light i{display:none}header h1{gap:0}header #help{padding:1px}header #sync,header .light{padding-inline:5px}}
+@media(max-width:360px){#releaseButton{min-width:46px}header #help{display:none}}
 </style>
 </head>
 <body class="waiting">
 <a href="#stage" class="skip">跳到视频</a>
 <header>
-<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1>
+<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看版本与更新">v1.1.0</button><span id="releaseNotice" role="status" aria-live="polite"></span>
 <button id="open" class="light"><i data-icon="folder"></i>批次<span class="wide">管理</span></button>
 <label class="work">作品名称<input id="workName" list="works" placeholder="输入或选择作品" autocomplete="off" maxlength="80"><datalist id="works"></datalist></label>
 <div id="counter"><span id="progressLabel"></span><progress value="0" max="1"></progress></div>
@@ -340,7 +368,7 @@ dialog:has(.batchPanel){width:min(560px,96vw)}
 </div>
 <div class="controls">
 <button id="play" title="播放或暂停 (空格)"><i data-icon="play"></i></button>
-<span class="clock"><b id="now">00:00.0</b> / <span id="end">00:00.0</span></span>
+<span class="clock"><b id="now">00:00.00</b> / <span id="end">00:00.00</span></span>
 <div id="cutInfo"><div id="rangeError" role="status"></div><div id="cuts"></div></div>
 <button id="markIn" title="记录当前时间为入点"><kbd>I</kbd>入点</button>
 <button id="markOut" title="记录当前时间为出点"><kbd>O</kbd>出点</button>
@@ -353,11 +381,11 @@ dialog:has(.batchPanel){width:min(560px,96vw)}
   <div id="segments">
     <div class="times">
       <div class="endpoints">
-        <label>开始<input id="fromSec" placeholder="选填" inputmode="decimal" type="number" step="0.001" min="0" aria-label="开始秒数（选填）"></label>
-        <label>结束<input id="toSec" placeholder="选填" inputmode="decimal" type="number" step="0.001" min="0" aria-label="结束秒数（选填）"></label>
+        <label>开始<span class="timeDigits"><input id="fromSec" placeholder="选填" inputmode="decimal" type="number" step="0.001" min="0" aria-label="开始秒数（选填）"><span class="displayTime" aria-hidden="true"></span></span></label>
+        <label>结束<span class="timeDigits"><input id="toSec" placeholder="选填" inputmode="decimal" type="number" step="0.001" min="0" aria-label="结束秒数（选填）"><span class="displayTime" aria-hidden="true"></span></span></label>
       </div>
       <div id="totalBox">
-        <label>可用<input id="useSec" inputmode="decimal" type="number" step="0.001" min="0" aria-label="可用秒数">秒</label>
+        <label>可用<span class="timeDigits"><input id="useSec" inputmode="decimal" type="number" step="0.001" min="0" aria-label="可用秒数"><span class="displayTime" aria-hidden="true"></span></span>秒</label>
         <button id="openDuration" aria-label="选择可用秒数" aria-expanded="false" aria-controls="drawer"><i data-icon="down"></i></button>
         <div id="drawer" hidden>
           <div class="sliderHead"><b>可用秒数</b><span id="length"></span></div>
@@ -382,6 +410,7 @@ dialog:has(.batchPanel){width:min(560px,96vw)}
 </section>
 
 </main>
+<dialog id="releasePanel" aria-labelledby="releaseTitle" aria-describedby="releaseStatus"><h2 id="releaseTitle"></h2><p id="releaseStatus" role="status"></p><div class="actions"><button id="releaseCancel" class="light" autofocus>关闭</button><button id="refreshApp" class="primary" hidden>保存并刷新</button></div></dialog>
 <dialog id="dialog"><div class="heading"><h2 id="title"></h2><div class="grow"></div><button id="close" title="关闭"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <input type="file" id="files" multiple accept="video/*,.mkv,.mov,.m4v" hidden>
@@ -417,7 +446,8 @@ const grades={A:'优质',B:'可用',C:'局部可用',D:'不可用'};
 const tones=['#60dfb2','#79b6ff','#f5bc66','#fa8986'];
 const tags=['人物崩坏','动作异常','台词错误','画面穿帮','运镜问题','剧情错误'];
 const fmt=n=>String(Math.round(n*1000)/1000);
-function clock(t){let n=Math.floor(t*10+.00001);return String(Math.floor(n/600)).padStart(2,'0')+':'+String(Math.floor(n/10)%60).padStart(2,'0')+'.'+n%10}
+const displaySeconds=n=>(Math.round((Number(n)+Number.EPSILON)*100)/100).toFixed(2).padStart(5,'0');
+function clock(t){const n=Math.round(t*100);return String(Math.floor(n/6000)).padStart(2,'0')+':'+displaySeconds(n%6000/100)}
 let items=[],pos=0,r,visible=[],canStore=true;
 const prefix='review.portable.v1:';
 function read(k){try{return JSON.parse(localStorage.getItem(prefix+k))}catch{canStore=false;return null}}
@@ -684,7 +714,7 @@ function paintTrack(dur,idx){
   clip.style.left=(a/dur*100)+'%';
   clip.style.width=((b-a)/dur*100)+'%';
   clip.innerHTML='<i data-part="left"></i><span></span><i data-part="right"></i>';
-  clip.querySelector('span').textContent=fmt(a)+' – '+fmt(b)+'s';
+  clip.querySelector('span').textContent=displaySeconds(a)+'–'+displaySeconds(b)+'s';
   track.append(clip);
  });
  if(r.start!=null){
@@ -718,7 +748,7 @@ track.onpointermove=e=>{
  if(!drag){
   const node=e.target.closest('.interval');
   const pair=node&&r.cuts[+node.dataset.index];
-  showTip(e,pair?fmt(pair[0])+' – '+fmt(pair[1])+' 秒 · '+(e.target.dataset.part?'拖动调整':'拖动平移'):fmt(t)+' 秒 · 拖动新建');
+  showTip(e,pair?displaySeconds(pair[0])+'–'+displaySeconds(pair[1])+' 秒 · '+(e.target.dataset.part?'拖动调整':'拖动平移'):displaySeconds(t)+' 秒 · 拖动新建');
   return;
  }
  if(e.pointerId!==drag.id||(!drag.moved&&Math.abs(e.clientX-drag.x)<3))return;
@@ -746,7 +776,7 @@ track.onpointermove=e=>{
  if(r.grade==='D')r.grade='';
  v.currentTime=part==='left'||part==='move'||(part==='new'&&t<drag.t)?a:b;
  renderCuts();syncTime();
- showTip(e,fmt(a)+' – '+fmt(b)+' 秒 · 可用 '+fmt(totalSeconds(r))+' 秒');
+ showTip(e,displaySeconds(a)+'–'+displaySeconds(b)+' 秒 · 可用 '+displaySeconds(totalSeconds(r))+' 秒');
 };
 function finishDrag(commit){
  if(!drag)return;
@@ -779,11 +809,12 @@ function renderCuts(){
  for(const [el,value] of fields){
   el.max=dur;el.disabled=!dur;
   if(el!==document.activeElement)el.value=isD?(el===seconds?'0':''):value;
+  el.nextElementSibling.textContent=el.value===''||invalid?'':displaySeconds(el.value);
  }
  $('rangeError').textContent=invalid?.error||'';
  $('ranges').replaceChildren();$('cuts').replaceChildren();
  $('clear').disabled=!invalid&&r.start==null&&!r.cuts.length&&!r.loose&&!isD;
- $('length').textContent=fmt(total)+' / '+fmt(dur)+' 秒';
+ $('length').textContent=displaySeconds(total)+' / '+displaySeconds(dur)+' 秒';
  const rest=r.cuts.reduce((n,[x,y],i)=>i===idx?n:n+y-x,0);
  const nextCut=r.cuts[idx+1]?.[0]??dur;
  const max=roundTime(rest+(a!=null?nextCut-a:(b??dur)));
@@ -798,13 +829,13 @@ function renderCuts(){
  paintTrack(dur,idx);
  r.cuts.forEach(([x,y],i)=>{
    const el=document.createElement('span');
-   const locate=btn(fmt(x)+' – '+fmt(y)+'s',()=>{v.pause();v.currentTime=x;editing=i;if(r.invalid||r.start!=null){r.invalid=null;r.start=null;changed()}renderCuts()});
+   const locate=btn(displaySeconds(x)+'–'+displaySeconds(y)+'s',()=>{v.pause();v.currentTime=x;editing=i;if(r.invalid||r.start!=null){r.invalid=null;r.start=null;changed()}renderCuts()});
    locate.title='定位并编辑这段';locate.setAttribute('aria-pressed',i===idx);
    const del=btn('×',()=>removeCut(i));del.title='删除这段区间';
    el.append(locate,del);$('cuts').append(el);
  });
  if(r.start!=null){
-   const p=btn('入点 '+fmt(r.start)+'s · 等待出点 ×',()=>{r.start=null;changed();renderCuts()});p.className='pending';$('cuts').append(p);
+   const p=btn('入点 '+displaySeconds(r.start)+'s · 等待出点 ×',()=>{r.start=null;changed();renderCuts()});p.className='pending';$('cuts').append(p);
  }
 }
 $('markIn').onclick=()=>mark(true);$('markOut').onclick=()=>mark(false);
@@ -841,7 +872,7 @@ function handlePlaybackFailure(){
   if(thumb){thumb.dataset.url=item.url;thumb.src=item.url+'#t=0.12'}
   $('filename').textContent=item.name+' · 兼容预览';
   $('error').hidden=true;
-  v.src=item.url;v.play().catch(()=>{});
+  v.src=item.url;if(item.resumeTime==null)v.play().catch(()=>{});
   return;
  }
  $('previewHint').textContent=item.proxy?'预览无法播放或与原片时长不符，请重新选择同名、等长的兼容视频。':'浏览器无法播放这条视频。可一次选择多条同名、等长的兼容视频，或先跳过。';
@@ -1006,7 +1037,7 @@ function downloadCSV(rows,count){
 }
 $('export').onclick=exportsPanel;
 document.addEventListener('keydown',e=>{
- if(!items.length)return;
+ if(!items.length||releasePanel.open)return;
  if(drag){if(e.key==='Escape')finishDrag(false);e.preventDefault();return}
  if(e.target===$('note')&&e.ctrlKey&&e.key==='Enter'&&!e.isComposing&&!e.repeat){
   e.preventDefault();$('note').blur();confirmClip();return;
@@ -1062,8 +1093,8 @@ function persist(){
  if(!active)return true;
  active.current=pos;
  active.title=workInput.value.trim();
- active.updated=Date.now();
- const ok=storeBatch(active);
+ const priorTimestamp=active.updated;active.updated=Date.now();
+ const ok=storeBatch(active);if(!ok)active.updated=priorTimestamp;
  $('saved').textContent=ok?'本地自动保存':'本地保存失败，请及时导出';
  $('saved').className=ok?'':'warn';
  return ok;
@@ -1117,11 +1148,12 @@ function loadBatch(rows,target=null,forceNew=false){
  document.title='素材审片台 【LanHuAJ】'+(record.title?' · '+record.title:'');
  $('query').value='';$('filter').value='all';$('total').textContent=items.length;
  $('jump').replaceChildren(...items.map((item,i)=>new Option((i+1)+' · '+item.path,i)));
- go(record.current,true,true);
+ const restoring=restoreCheckpoint(record,rows);
+ go(record.current,!restoring,true);
  if(migrate&&canStore){
   for(const key of [legacy.key,'title:'+legacy.key,'lastReview',...rows.map(x=>'clip:'+x.key)])localStorage.removeItem(prefix+key);
  }
- if(previous)tell('已恢复 · '+batchProgress(record));
+ if(previous&&!restoring)tell('已恢复 · '+batchProgress(record));
 }
 function exitBatch(save){
  if(save&&!persist())return window.alert('本地保存失败，请先导出结果并检查浏览器存储空间。');
@@ -1201,6 +1233,7 @@ window.addEventListener('storage',e=>{
 showHome();
 
 
+
 body.addEventListener('dragover',()=>$('dropZone').classList.add('over'));
 for(const type of ['dragleave','drop'])body.addEventListener(type,()=>$('dropZone').classList.remove('over'));
 if(location.protocol==='https:'||location.protocol==='http:'){
@@ -1211,6 +1244,115 @@ if(location.protocol==='https:'||location.protocol==='http:'){
 }
 
 
+
+// The only remote read is the public, same-origin HTML. Never send review data.
+const currentRelease=document.querySelector('meta[name="app-version"]').content;
+const webRelease=['https:','http:'].includes(location.protocol);
+const releaseButton=$('releaseButton'),releasePanel=$('releasePanel');
+const resumeKey=prefix+'after-refresh';
+let availableRelease='',lastCheck=Date.now()-45000,checking=false;
+function compareRelease(left,right){
+ const a=left.split('.').map(Number),b=right.split('.').map(Number);
+ return a[0]-b[0]||a[1]-b[1]||a[2]-b[2];
+}
+function releaseMessage(message){
+ $('releaseStatus').textContent=message;
+}
+function drawRelease(){
+ const ready=!!availableRelease;
+ releaseButton.classList.toggle('newRelease',ready);
+ if(ready){
+  releaseButton.textContent='有新版 ↻';
+  releaseButton.title='当前 v'+currentRelease+'，可刷新至 v'+availableRelease;
+  $('releaseNotice').textContent='有新版本 v'+availableRelease+'，可在方便时刷新。';
+ }
+ $('releaseTitle').textContent=ready?'新版 v'+availableRelease+' 已就绪':'素材审片台 v'+currentRelease;
+ $('releaseCancel').textContent=ready?'稍后再说':'关闭';
+ $('refreshApp').hidden=!ready;
+ $('refreshApp').textContent=active?'保存并刷新':'刷新到新版';
+ if(ready){
+  releaseMessage('当前版本 v'+currentRelease+'。'+(active?
+    '可以继续审片。选择刷新会先保存草稿和播放位置。刷新后请重新选择原素材，兼容预览也需重新选择。':
+    '刷新后保留本浏览器的历史批次和草稿。'));
+ }else if(!webRelease){
+  releaseMessage('这是离线版。请从工作台网站下载新版，替换原位置的 HTML 前请先导出记录。');
+ }else releaseMessage('正在检查版本…');
+}
+async function checkRelease(manual=false){
+ if(!webRelease||checking||(!manual&&(document.hidden||Date.now()-lastCheck<60000)))return;
+ lastCheck=Date.now();checking=true;
+ const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),10000);
+ try{
+  const endpoint=new URL('./index.html',location.href);
+  endpoint.searchParams.set('check',String(Math.floor(lastCheck/60000)));
+  const response=await fetch(endpoint,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:abort.signal});
+  if(!response.ok)throw Error('HTTP');
+  const found=(await response.text()).slice(0,4096).match(/<meta name="app-version" content="(\d{1,6}\.\d{1,6}\.\d{1,6})">/)?.[1];
+  if(!found)throw Error('version');
+  if(compareRelease(found,availableRelease||currentRelease)>0){
+   availableRelease=found;drawRelease();
+  }else if(!availableRelease)releaseMessage('已是最新版本。网页会自动检查更新，刷新由你决定。');
+ }catch{
+  if(!availableRelease)releaseMessage('暂时无法检查更新，可以继续审片。稍后再点版本号重试。');
+ }finally{clearTimeout(timeout);checking=false}
+}
+releaseButton.onclick=()=>{
+ drawRelease();releasePanel.showModal();
+ if(!availableRelease)checkRelease(true);
+};
+$('releaseCancel').onclick=()=>releasePanel.close();
+$('refreshApp').onclick=()=>{
+ if(!availableRelease||!webRelease)return;
+ if(!navigator.onLine)return releaseMessage('当前网络不可用，已取消刷新。联网后可再试。');
+ if(drag)return releaseMessage('请先结束区间拖动，再刷新。');
+ if(active){
+  const saved=read(historyKey+active.id);
+  if(!saved||saved.updated!==active.updated){
+   return releaseMessage('本地记录有变化或未能保存。已取消刷新，请先导出当前结果。');
+  }
+  const paused=v.paused;v.pause();
+  const checkpoint={id:active.id,key:items[pos].key,time:v.currentTime||0};
+  try{
+   if(!persist())throw Error('save');
+   sessionStorage.setItem(resumeKey,JSON.stringify(checkpoint));
+  }catch{
+   if(!paused)v.play().catch(()=>{});
+   return releaseMessage('保存失败，未刷新。请先导出审核结果，检查浏览器存储空间。');
+  }
+ }
+ const url=new URL(location.href);url.searchParams.set('release',availableRelease);
+ location.replace(url.href);
+};
+function restoreCheckpoint(record,rows){
+ try{
+  const point=JSON.parse(sessionStorage.getItem(resumeKey));
+  if(!point||point.id!==record.id||rows[record.current]?.key!==point.key)return false;
+  rows[record.current].resumeTime=point.time;
+  return true;
+ }catch{return false}
+}
+function restoreTime(){
+ const item=items[pos];
+ if(item?.resumeTime==null||v.src!==item.url||!v.videoWidth||!$('error').hidden)return;
+ v.pause();
+ v.currentTime=Math.min(item.resumeTime,Number.isFinite(v.duration)?v.duration:item.resumeTime);
+ delete item.resumeTime;
+ try{sessionStorage.removeItem(resumeKey)}catch{}
+ tell('已恢复草稿和播放位置，按空格继续');
+}
+v.addEventListener('loadeddata',restoreTime);
+if(webRelease){
+ const pageURL=new URL(location.href);
+ if(pageURL.searchParams.has('release')){
+  pageURL.searchParams.delete('release');
+  history.replaceState(history.state,'',pageURL.href);
+ }
+ setTimeout(()=>checkRelease(),15000);
+ setInterval(()=>checkRelease(),600000);
+ window.addEventListener('focus',()=>checkRelease());
+ document.addEventListener('visibilitychange',()=>checkRelease());
+ window.addEventListener('online',()=>checkRelease(true));
+}
 
 </script>
 </body></html>
