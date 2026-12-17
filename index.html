@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
-<meta name="description" content="本地逐条审看视频，标记等级、可用区间和瑕疵，导出飞书表格。">
+<meta name="description" content="素材审片台 【LanHuAJ】 · 面向 AIGC 审片人、制片人和视频测试人员。逐条评级、标记瑕疵和可用片段，自动将审核与测试结果整理成表格。支持复制到飞书或导出 CSV，自动写入飞书需配合本地 Agent 和填表插件。">
 <meta name="author" content="LanHuAJ"><title>素材审片台 【LanHuAJ】</title>
 <link rel="icon" href="data:,">
 <style>
@@ -241,6 +241,12 @@ body.waiting main,body.waiting header :is(#open,.work,#counter,#saved,#export,#s
 @media(max-width:630px){.hints{gap:10px;font-size:12px}.startActions{gap:8px}.startActions button{min-width:110px;padding-inline:12px}#dropZone p,#dropZone small{font-size:14px}.waiting #help{display:flex}.waiting header{min-height:54px}}
 @media(max-height:530px){#welcome{justify-content:flex-start}.filmstrip{display:none}#startTitle{margin-top:0}}
 @media(prefers-reduced-motion:no-preference){#dropZone{transition:background .15s,border-color .15s}}
+#dropZone #agentNote{margin:6px auto 0;line-height:1.6;text-wrap:balance}
+#homeText,#homeWorkflow{text-wrap:balance}
+@media(max-height:670px){#welcome{justify-content:safe center}#dropZone{padding-block:20px}.filmstrip svg{width:160px}#startTitle{margin-top:8px}.startActions{margin-block:17px}}
+#error{z-index:4;max-width:min(420px,95%);border:1px solid #3a414b}
+#error button{height:34px;margin:4px}
+#error #previewHint{font-size:14px;line-height:1.7}
 
 #history[hidden],#resumeInfo[hidden]{display:none}
 #history{margin:0 auto 10px;color:var(--green);padding:5px 12px;font-size:15px}
@@ -295,10 +301,11 @@ dialog:has(.batchPanel){width:min(560px,96vw)}
    </svg>
   </div>
   <h2 id="startTitle">拖入视频，开始审片</h2>
-  <p id="homeText">一次选入整批素材，逐条评级、标记可用片段。</p>
+  <p id="homeText">为 AIGC 审片人、制片人和视频测试人员设计。</p><p id="homeWorkflow">给视频评级，标记瑕疵和可用片段，自动生成审核表。</p>
   <div class="startActions"><button class="primary" id="chooseFolder"><i data-icon="folder"></i>选择文件夹</button><button class="light" id="chooseFiles">选择视频</button></div>
   <button id="history" hidden>历史批次</button><p id="resumeInfo" hidden></p>
   <small>视频仅在本机播放，重新选择原文件可继续审核。</small>
+  <small id="agentNote">可直接复制到飞书或导出 CSV。自动写入飞书需配合本地 Agent 和填表插件。</small>
  </div>
  <div class="hints"><span><kbd>空格</kbd> 播放 / 暂停</span><span><kbd>I</kbd><kbd>O</kbd> 标记区间</span><span><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> 评级并切换</span></div>
 </section>
@@ -322,7 +329,7 @@ dialog:has(.batchPanel){width:min(560px,96vw)}
 <div id="keyHints" aria-hidden="true"><kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd><span>键盘评级</span></div>
 <button class="edge" id="prev" title="上一条 (←)"><i data-icon="left"></i></button>
 <button class="edge" id="next" title="下一条 (→)"><i data-icon="right"></i></button>
-<div id="error" hidden><b>无法播放此视频</b><p>请检查文件位置及浏览器对视频编码的支持。</p><button id="reopen" class="light">重新选择素材</button></div>
+<div id="error" hidden><b>无法播放此视频</b><p id="previewHint"></p><button id="choosePreview" class="primary">选择同名兼容视频</button><input type="file" id="previewPicker" multiple accept="video/*" hidden><button id="skipVideo" class="light">跳过</button><button id="reopen">换批</button></div>
 </div>
 <div id="transport">
 <div id="timeline">
@@ -441,7 +448,7 @@ workInput.onfocus=()=>workInput.select();
 workInput.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();workInput.blur()}};
 $('autoNext').checked=read('autoNext')!==false;
 $('confirm').hidden=$('autoNext').checked;
-$('autoNext').onchange=()=>{write('autoNext',$('autoNext').checked);$('confirm').hidden=$('autoNext').checked;updateArrows()};
+$('autoNext').onchange=()=>{if(!keyboardFocus)$('autoNext').blur();write('autoNext',$('autoNext').checked);$('confirm').hidden=$('autoNext').checked;updateArrows()};
 function importFiles(input,target=null){
  const files=[...input].filter(f=>!f.name.startsWith('._')&&/\.(mp4|m4v|mov|webm|ogv|mkv|avi)$/i.test(f.name));
  if(!files.length)return tell('没有找到可用的视频文件');
@@ -477,7 +484,7 @@ function renderList(scroll=false){
   b.innerHTML='<span class="thumb"><video muted playsinline preload="metadata" disablepictureinpicture></video></span><span class="desc"><b></b><span></span></span>';
   b.querySelector('b').textContent=item.name.replace(/\.[^.]+$/,'');
   const t=b.querySelector('video');t.dataset.url=item.url;t.muted=true;
-  t.onloadedmetadata=()=>{if(t.src&&Number.isFinite(t.duration)){item.data.duration=t.duration;labelRow(i)}};
+  t.onloadedmetadata=()=>{if(t.src&&Number.isFinite(t.duration)){item.data.duration=item.sourceDuration||t.duration;labelRow(i)}};
   $('list').append(b);thumbs.observe(t);labelRow(i);
  });
  if(!visible.length)$('list').textContent='没有匹配的素材';
@@ -519,7 +526,7 @@ function flashGrade(g){
  gradeTimer=setTimeout(()=>{hint.classList.remove('flash');hint.querySelector('.hit')?.classList.remove('hit')},550);
 }
 function grade(g){
- if(!v.videoWidth||v.readyState<1||v.error)return tell('等待视频加载');
+ if(!$('error').hidden||!v.videoWidth||v.readyState<1||v.error)return tell('等待视频加载');
  if(g!=='D'&&r.invalid)return tell('请检查可用秒数');
  flashGrade(g);r.grade=g;
  if(g==='D'){r.best=false;r.invalid=null;r.loose=null}
@@ -816,11 +823,64 @@ function placeArrows(){
  $('keyHints').classList.toggle('compact',margin<190);
 }
 new ResizeObserver(placeArrows).observe($('stage'));
-v.onloadedmetadata=()=>{if(r&&Number.isFinite(v.duration)){r.duration=v.duration;v.playbackRate=Number($('speed').value);syncTime();renderCuts();labelRow(pos);placeArrows()}};
+v.onloadedmetadata=()=>{if(r&&Number.isFinite(v.duration)){r.duration=items[pos].sourceDuration||v.duration;v.playbackRate=Number($('speed').value);syncTime();renderCuts();labelRow(pos);placeArrows()}};
 v.ontimeupdate=syncTime;
-v.onerror=()=>{$('error').hidden=false};
+// Only use a local alternative when the original cannot be decoded.
+const previewFiles=new Map();
+function handlePlaybackFailure(){
+ const item=items[pos];
+ if(!item||v.src!==item.url)return;
+ v.pause();
+ const preview=previewFiles.get(active.id)?.get(item.name);
+ if(preview&&!item.proxy){
+  item.sourceDuration=item.data.duration;
+  item.proxy=true;
+  URL.revokeObjectURL(item.url);
+  item.url=URL.createObjectURL(preview);
+  const thumb=$('row'+pos)?.querySelector('video');
+  if(thumb){thumb.dataset.url=item.url;thumb.src=item.url+'#t=0.12'}
+  $('filename').textContent=item.name+' · 兼容预览';
+  $('error').hidden=true;
+  v.src=item.url;v.play().catch(()=>{});
+  return;
+ }
+ $('previewHint').textContent=item.proxy?'预览无法播放或与原片时长不符，请重新选择同名、等长的兼容视频。':'浏览器无法播放这条视频。可一次选择多条同名、等长的兼容视频，或先跳过。';
+ $('error').hidden=false;
+}
+v.onerror=handlePlaybackFailure;
+v.onloadeddata=()=>{
+ const item=items[pos];
+ if(!item||v.src!==item.url)return;
+ if(!v.videoWidth||item.proxy&&item.sourceDuration&&Math.abs(item.sourceDuration-v.duration)>.05){
+  handlePlaybackFailure();return;
+ }
+ $('error').hidden=true;
+};
+$('choosePreview').onclick=()=>$('previewPicker').click();
+$('previewPicker').onchange=e=>{
+ const files=[...e.target.files];e.target.value='';
+ if(!active||!files.length)return;
+ const map=previewFiles.get(active.id)||new Map();
+ const accepted=new Set();
+ for(const f of files){
+  if(files.filter(x=>x.name===f.name).length!==1||items.filter(x=>x.name===f.name).length!==1)continue;
+  map.set(f.name,f);accepted.add(f.name);
+ }
+ previewFiles.set(active.id,map);
+ const current=items[pos];
+ if(accepted.has(current.name)){
+  if(current.proxy)current.data.duration=current.sourceDuration;
+  current.proxy=false;
+  handlePlaybackFailure();
+  tell('已匹配 '+accepted.size+' 条本地预览，导出保留原片名');
+ }else{
+  $('previewHint').textContent='未匹配当前视频，请检查文件名是否完全一致。重名视频会跳过。';
+ }
+};
+$('skipVideo').onclick=()=>navigate(1);
+
 v.onplay=()=>setIcon('play','pause');v.onpause=()=>setIcon('play','play');
-function togglePlay(){if(v.paused)v.play().catch(()=>tell('请检查视频文件'));else v.pause()}
+function togglePlay(){if(!$('error').hidden)return;if(v.paused)v.play().catch(()=>tell('请检查视频文件'));else v.pause()}
 v.onclick=$('play').onclick=togglePlay;
 $('seek').oninput=()=>{if(v.readyState){v.currentTime=Number($('seek').value);syncTime()}};
 $('speed').onchange=()=>{v.playbackRate=Number($('speed').value);$('speed').blur()};
@@ -837,7 +897,7 @@ window.matchMedia('(max-width:1120px)').onchange=e=>body.classList.toggle('noLis
 
 function confirmClip(){
  if(!r.grade)return tell('请先选择质量等级 A、B、C 或 D');
- if(!r.duration||v.readyState<1||v.error)return tell('视频尚未加载成功，请检查素材');
+ if(!$('error').hidden||!v.videoWidth||!r.duration||v.readyState<1||v.error)return tell('视频尚未加载成功，请检查素材');
  if(r.grade!=='D'&&r.start!=null)return tell('请按 O 结束当前区间，或取消入点');
  if(r.grade!=='D'&&r.invalid)return tell('请检查可用秒数');
  if(r.grade==='D'){r.cuts=[];r.start=null;r.invalid=null;r.loose=null}
@@ -954,7 +1014,8 @@ document.addEventListener('keydown',e=>{
  if($('dialog').open||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
  const el=e.target,k=e.key.toUpperCase();
  if(el===slider&&['ARROWRIGHT','ARROWLEFT','ARROWUP','ARROWDOWN','HOME','END','PAGEUP','PAGEDOWN'].includes(k))return;
- if(el.matches('input:not([type=range]),textarea,select')){
+ if(el===$('autoNext')&&k===' ')return;
+ if(el.matches('input:not([type=range]):not([type=checkbox]),textarea,select')){
    if(k==='ESCAPE'||(el.closest('.times')&&k==='ENTER'))el.blur();return;
  }
  if(el.matches('button:focus-visible')&&['ENTER',' '].includes(k)&&keyboardFocus)return;
@@ -1014,7 +1075,7 @@ function showHome(){
  $('resumeInfo').hidden=!recent;
  $('resumeInfo').textContent=recent?'最近  '+batchName(recent)+'　'+batchProgress(recent):'';
  $('startTitle').textContent=nextIsNew?'导入下一批视频':'拖入视频，开始审片';
- $('homeText').textContent=nextIsNew?'新批次独立记录，之前的进度可在历史批次中查看。':'一次选入整批素材，逐条评级、标记可用片段。';
+ $('homeText').textContent=nextIsNew?'新批次独立记录，之前的进度可在历史批次中查看。':'为 AIGC 审片人、制片人和视频测试人员设计。';
  if(!canStore){$('resumeInfo').hidden=false;$('resumeInfo').textContent='浏览器存储不可用，请及时导出审核结果。'}
 }
 function oldBatchKeys(rows){
@@ -1083,7 +1144,7 @@ function deleteBatch(b){
  if(!window.confirm(msg))return;
  try{localStorage.removeItem(prefix+historyKey+b.id)}
  catch{return window.alert('删除失败，请检查浏览器的本地存储权限。')}
- sessionFiles.delete(b.id);
+ sessionFiles.delete(b.id);previewFiles.delete(b.id);
  if(active?.id===b.id)exitBatch(false);
  else if(active||batchList().length)batchPanel();
  else $('dialog').close();
@@ -1138,6 +1199,7 @@ window.addEventListener('storage',e=>{
  }else if(!active)showHome();
 });
 showHome();
+
 
 body.addEventListener('dragover',()=>$('dropZone').classList.add('over'));
 for(const type of ['dragleave','drop'])body.addEventListener(type,()=>$('dropZone').classList.remove('over'));
