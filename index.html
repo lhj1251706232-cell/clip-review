@@ -2,7 +2,8 @@
 <html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.1.0">
+<meta name="app-version" content="1.2.0">
+<script id="releaseData" type="application/json">[{"version":"1.2.0","date":"2026-12-17","title":"版本更新日志","notes":["点击左上角版本号，展开任意一条记录，查看当时改了什么。","以后看到「有新版」时，可以先看改动，再选「稍后再说」或刷新。","离线版也能查看下载时已有的更新记录。"]},{"version":"1.1.0","date":"2026-12-17","title":"更新提醒和播放位置恢复","notes":["网页发现新版时只在左上角提示，不会暂停播放或自动刷新。","点击「保存并刷新」后，重新选择原素材即可回到上次的播放位置。","时间轴和可用秒数统一显示两位小数，例如 02.60–04.10 秒。导出精度保持不变。"]},{"date":"2026-12-17","title":"兼容预览更新","notes":["遇到只有声音、没有画面的素材，可选择同名、等长的兼容视频。导出保留原片名。","修复切换「评级后自动下一条」后，I、O 快捷键偶尔失效的问题。","首页补充了复制表格和配合本地 Agent 自动填表的说明。"]},{"date":"2026-12-17","title":"首发版","notes":["可批量导入本地视频，按 A、B、C、D 评级，记录瑕疵和台词。","可在时间轴拖出多个可用片段，自动合计时长。","支持本地保存、切换批次和恢复草稿。已审结果可复制到飞书或导出 CSV。"]}]</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta name="description" content="素材审片台 【LanHuAJ】 · 面向 AIGC 审片人、制片人和视频测试人员。逐条评级、标记瑕疵和可用片段，自动将审核与测试结果整理成表格。支持复制到飞书或导出 CSV，自动写入飞书需配合本地 Agent 和填表插件。">
@@ -297,12 +298,35 @@ header h1{margin-right:0}
 @media(max-width:740px){header{gap:4px}#releaseButton{font-size:11px;min-width:49px;padding:0 2px}}
 @media(max-width:475px){header h1 svg{display:none}header .light i{display:none}header h1{gap:0}header #help{padding:1px}header #sync,header .light{padding-inline:5px}}
 @media(max-width:360px){#releaseButton{min-width:46px}header #help{display:none}}
+#releasePanel{width:min(540px,94vw);max-height:90dvh;padding:20px 22px 18px;overflow:auto}
+#releasePanel[open]{display:flex;flex-direction:column}
+#releasePanel h2{font-size:19px;line-height:1.4}
+#releaseStatus{font-size:14px;color:#b9c3ce;margin:5px 0 14px;line-height:1.6}
+#releaseLog{min-height:min(140px,35dvh);max-height:54dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#485260 transparent;border-block:1px solid #333a43}
+.releaseEntry+.releaseEntry{border-top:1px solid #30363e}
+.releaseSummary{cursor:pointer;list-style:none;padding:13px 30px 13px 4px;position:relative;border-radius:4px}
+.releaseSummary::-webkit-details-marker{display:none}
+.releaseSummary:hover{background:#ffffff06}
+.releaseSummary:focus-visible{outline:1px solid var(--green);outline-offset:-2px}
+.releaseSummary::after{content:"";position:absolute;right:10px;top:calc(50% - 6px);width:7px;height:7px;border:solid #aab3bf;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.releaseEntry[open] .releaseSummary::after{transform:rotate(225deg);top:calc(50% - 2px)}
+.releaseMeta{display:flex;align-items:center;gap:9px;line-height:20px;flex-wrap:wrap}
+.releaseNumber{font-size:14px;letter-spacing:.2px}
+.currentTag,.pendingTag{font-size:12px;line-height:20px;border-radius:5px;padding:0 7px;background:#1c3933;color:#73e3c2}
+.pendingTag{background:#473821;color:#ffda93}
+.releaseDate{font-size:13px;color:#aab4c0;font-variant-numeric:tabular-nums}
+.releaseName{display:block;font-size:15px;font-weight:600;margin-top:4px}
+.releaseNotes{margin:-4px 10px 16px 23px;padding:0;color:#c9d1db;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.releaseNotes li+li{margin-top:5px}
+.releaseNotes li::marker{color:#65cbb1}
+#releasePanel .actions{flex:none;gap:9px;margin-top:15px}
+@media(max-width:500px){#releasePanel{padding:16px 14px}#releasePanel h2{font-size:17px}.releaseMeta{gap:6px}.releaseSummary{padding-right:24px}}
 </style>
 </head>
 <body class="waiting">
 <a href="#stage" class="skip">跳到视频</a>
 <header>
-<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看版本与更新">v1.1.0</button><span id="releaseNotice" role="status" aria-live="polite"></span>
+<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看更新日志和版本">v1.2.0</button><span id="releaseNotice" role="status" aria-live="polite"></span>
 <button id="open" class="light"><i data-icon="folder"></i>批次<span class="wide">管理</span></button>
 <label class="work">作品名称<input id="workName" list="works" placeholder="输入或选择作品" autocomplete="off" maxlength="80"><datalist id="works"></datalist></label>
 <div id="counter"><span id="progressLabel"></span><progress value="0" max="1"></progress></div>
@@ -410,7 +434,7 @@ header h1{margin-right:0}
 </section>
 
 </main>
-<dialog id="releasePanel" aria-labelledby="releaseTitle" aria-describedby="releaseStatus"><h2 id="releaseTitle"></h2><p id="releaseStatus" role="status"></p><div class="actions"><button id="releaseCancel" class="light" autofocus>关闭</button><button id="refreshApp" class="primary" hidden>保存并刷新</button></div></dialog>
+<dialog id="releasePanel" aria-labelledby="releaseTitle" aria-describedby="releaseStatus"><h2 id="releaseTitle"></h2><p id="releaseStatus" role="status"></p><div id="releaseLog" role="region" aria-label="更新记录"></div><div class="actions"><button id="releaseCancel" class="light" autofocus>关闭</button><button id="refreshApp" class="primary" hidden>保存并刷新</button></div></dialog>
 <dialog id="dialog"><div class="heading"><h2 id="title"></h2><div class="grow"></div><button id="close" title="关闭"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <input type="file" id="files" multiple accept="video/*,.mkv,.mov,.m4v" hidden>
@@ -1245,6 +1269,49 @@ if(location.protocol==='https:'||location.protocol==='http:'){
 
 
 
+const installedLog=JSON.parse($('releaseData').textContent);
+let releaseLog=installedLog;
+function logForUpdate(html,version){
+ const pending={version,title:'新版本',notes:['这个版本暂未提供更新说明。']};
+ try{
+  const raw=html.match(/<script id="releaseData" type="application\/json">([\s\S]*?)<\/script>/)?.[1];
+  if(raw&&raw.length<200000){
+   const log=JSON.parse(raw);
+   if(Array.isArray(log)&&log[0]?.version===version){
+    const entries=log.filter(row=>row&&typeof row.title==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(row.date)&&
+     /^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(row.version)&&compareRelease(row.version,currentRelease)>0&&
+     compareRelease(row.version,version)<=0&&Array.isArray(row.notes)&&row.notes.length>0&&row.notes.every(note=>typeof note==='string'));
+    if(entries[0]?.version===version)return entries.concat(installedLog);
+   }
+  }
+ }catch{}
+ return [pending,...installedLog];
+}
+function drawLog(){
+ const list=$('releaseLog');
+ list.replaceChildren();
+ function append(parent,tag,cls,text){
+  const el=document.createElement(tag);
+  el.className=cls;
+  if(text!=null)el.textContent=text;
+  parent.append(el);return el;
+ }
+ for(const [i,entry] of releaseLog.entries()){
+  const detail=append(list,'details','releaseEntry');
+  const current=entry.version===currentRelease;
+  const pending=entry.version&&compareRelease(entry.version,currentRelease)>0;
+  const summary=append(detail,'summary','releaseSummary');
+  const meta=append(summary,'span','releaseMeta');
+  if(entry.version)append(meta,'strong','releaseNumber','v'+entry.version);
+  if(current||pending)append(meta,'span',current?'currentTag':'pendingTag',current?'当前版本':i===0?'可更新':'未更新');
+  if(entry.date)append(meta,'time','releaseDate',entry.date).dateTime=entry.date;
+  append(summary,'span','releaseName',entry.title);
+  const notes=append(detail,'ul','releaseNotes');
+  for(const note of entry.notes)append(notes,'li','',note);
+  detail.open=i===0;
+ }
+ list.scrollTop=0;
+}
 // The only remote read is the public, same-origin HTML. Never send review data.
 const currentRelease=document.querySelector('meta[name="app-version"]').content;
 const webRelease=['https:','http:'].includes(location.protocol);
@@ -1260,13 +1327,14 @@ function releaseMessage(message){
 }
 function drawRelease(){
  const ready=!!availableRelease;
+ drawLog();
  releaseButton.classList.toggle('newRelease',ready);
  if(ready){
   releaseButton.textContent='有新版 ↻';
   releaseButton.title='当前 v'+currentRelease+'，可刷新至 v'+availableRelease;
   $('releaseNotice').textContent='有新版本 v'+availableRelease+'，可在方便时刷新。';
  }
- $('releaseTitle').textContent=ready?'新版 v'+availableRelease+' 已就绪':'素材审片台 v'+currentRelease;
+ $('releaseTitle').textContent=ready?'更新日志 · v'+availableRelease+' 已就绪':'更新日志';
  $('releaseCancel').textContent=ready?'稍后再说':'关闭';
  $('refreshApp').hidden=!ready;
  $('refreshApp').textContent=active?'保存并刷新':'刷新到新版';
@@ -1287,9 +1355,11 @@ async function checkRelease(manual=false){
   endpoint.searchParams.set('check',String(Math.floor(lastCheck/60000)));
   const response=await fetch(endpoint,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:abort.signal});
   if(!response.ok)throw Error('HTTP');
-  const found=(await response.text()).slice(0,4096).match(/<meta name="app-version" content="(\d{1,6}\.\d{1,6}\.\d{1,6})">/)?.[1];
+  const html=await response.text();
+  const found=html.slice(0,4096).match(/<meta name="app-version" content="(\d{1,6}\.\d{1,6}\.\d{1,6})">/)?.[1];
   if(!found)throw Error('version');
   if(compareRelease(found,availableRelease||currentRelease)>0){
+   releaseLog=logForUpdate(html,found);
    availableRelease=found;drawRelease();
   }else if(!availableRelease)releaseMessage('已是最新版本。网页会自动检查更新，刷新由你决定。');
  }catch{
@@ -1297,7 +1367,7 @@ async function checkRelease(manual=false){
  }finally{clearTimeout(timeout);checking=false}
 }
 releaseButton.onclick=()=>{
- drawRelease();releasePanel.showModal();
+ drawRelease();releasePanel.showModal();releasePanel.scrollTop=0;
  if(!availableRelease)checkRelease(true);
 };
 $('releaseCancel').onclick=()=>releasePanel.close();
