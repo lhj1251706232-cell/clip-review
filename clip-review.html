@@ -2,8 +2,8 @@
 <html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.3.3">
-<script id="releaseData" type="application/json">[{"version":"1.3.3","date":"2026-12-17","title":"播放器按每秒 60 帧显示","notes":["播放位置和总时长按「秒.帧」显示，不显示分钟。半秒显示为 0.30，0.59 的下一帧是 1.00。","可用秒数、区间和表格导出仍按实际秒数计算。只调整时间码显示，不改变视频本身。"]},{"version":"1.3.2","date":"2026-12-17","title":"播放器恢复小数秒显示","notes":["播放位置和总时长均显示累计秒数，保留两位小数。例如 1.5 秒显示为 01.50，60 秒显示为 60.00。","取消帧号和帧率标签。已有标注、可用区间和表格导出精度不变。"]},{"version":"1.3.1","date":"2026-12-17","title":"播放器改用 24 帧时间码","notes":["播放位置和总时长显示为「秒:帧」，不再显示分钟。帧号从 00 到 23，下一帧进到下一秒。","例如 01:12 表示 1.5 秒。超过一分钟时累计秒数，例如 60:00。","可用区间、时长输入和表格导出仍按秒计算，原有标注保持不变。"]},{"version":"1.3.0","date":"2026-12-17","title":"飞书快速填表（团队版）","notes":["网页版点「飞书填表」，输入团队助手的配对码和指定子表链接，先预览再确认。助手由团队单独分发。","确认时可开启「一键填表」，后续点击会直接写入同一子表。点旁边的下拉箭头可关闭或断开。","只处理已确认的标注，跳过已有不同内容的行，不上传原视频。手动复制和 CSV 仍在「导出结果」里。"]},{"version":"1.2.0","date":"2026-12-17","title":"版本更新日志","notes":["点击左上角版本号，展开任意一条记录，查看当时改了什么。","以后看到「有新版」时，可以先看改动，再选「稍后再说」或刷新。","离线版也能查看下载时已有的更新记录。"]},{"version":"1.1.0","date":"2026-12-17","title":"更新提醒和播放位置恢复","notes":["网页发现新版时只在左上角提示，不会暂停播放或自动刷新。","点击「保存并刷新」后，重新选择原素材即可回到上次的播放位置。","时间轴和可用秒数统一显示两位小数，例如 02.60–04.10 秒。导出精度保持不变。"]},{"date":"2026-12-17","title":"兼容预览更新","notes":["遇到只有声音、没有画面的素材，可选择同名、等长的兼容视频。导出保留原片名。","修复切换「评级后自动下一条」后，I、O 快捷键偶尔失效的问题。","首页补充了复制表格和配合本地 Agent 自动填表的说明。"]},{"date":"2026-12-17","title":"首发版","notes":["可批量导入本地视频，按 A、B、C、D 评级，记录瑕疵和台词。","可在时间轴拖出多个可用片段，自动合计时长。","支持本地保存、切换批次和恢复草稿。已审结果可复制到飞书或导出 CSV。"]}]</script>
+<meta name="app-version" content="1.3.4">
+<script id="releaseData" type="application/json">[{"version":"1.3.4","date":"2026-12-17","title":"修复多段标注和可用总秒数显示","notes":["修复起止和可用秒数显示为 00.00 的问题。开始、结束显示当前选中段，可用显示所有已标区间的总秒数。已有标注无需重做。","播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。标注和表格均使用实际秒数。","连续两段共用同一个起止点时也可分开编辑。重叠部分只算一次。"]},{"version":"1.3.3","date":"2026-12-17","title":"播放器按每秒 60 帧显示","notes":["播放位置和总时长按「秒.帧」显示，不显示分钟。半秒显示为 0.30，0.59 的下一帧是 1.00。","可用秒数、区间和表格导出仍按实际秒数计算。只调整时间码显示，不改变视频本身。"]},{"version":"1.3.2","date":"2026-12-17","title":"播放器恢复小数秒显示","notes":["播放位置和总时长均显示累计秒数，保留两位小数。例如 1.5 秒显示为 01.50，60 秒显示为 60.00。","取消帧号和帧率标签。已有标注、可用区间和表格导出精度不变。"]},{"version":"1.3.1","date":"2026-12-17","title":"播放器改用 24 帧时间码","notes":["播放位置和总时长显示为「秒:帧」，不再显示分钟。帧号从 00 到 23，下一帧进到下一秒。","例如 01:12 表示 1.5 秒。超过一分钟时累计秒数，例如 60:00。","可用区间、时长输入和表格导出仍按秒计算，原有标注保持不变。"]},{"version":"1.3.0","date":"2026-12-17","title":"飞书快速填表（团队版）","notes":["网页版点「飞书填表」，输入团队助手的配对码和指定子表链接，先预览再确认。助手由团队单独分发。","确认时可开启「一键填表」，后续点击会直接写入同一子表。点旁边的下拉箭头可关闭或断开。","只处理已确认的标注，跳过已有不同内容的行，不上传原视频。手动复制和 CSV 仍在「导出结果」里。"]},{"version":"1.2.0","date":"2026-12-17","title":"版本更新日志","notes":["点击左上角版本号，展开任意一条记录，查看当时改了什么。","以后看到「有新版」时，可以先看改动，再选「稍后再说」或刷新。","离线版也能查看下载时已有的更新记录。"]},{"version":"1.1.0","date":"2026-12-17","title":"更新提醒和播放位置恢复","notes":["网页发现新版时只在左上角提示，不会暂停播放或自动刷新。","点击「保存并刷新」后，重新选择原素材即可回到上次的播放位置。","时间轴和可用秒数统一显示两位小数，例如 02.60–04.10 秒。导出精度保持不变。"]},{"date":"2026-12-17","title":"兼容预览更新","notes":["遇到只有声音、没有画面的素材，可选择同名、等长的兼容视频。导出保留原片名。","修复切换「评级后自动下一条」后，I、O 快捷键偶尔失效的问题。","首页补充了复制表格和配合本地 Agent 自动填表的说明。"]},{"date":"2026-12-17","title":"首发版","notes":["可批量导入本地视频，按 A、B、C、D 评级，记录瑕疵和台词。","可在时间轴拖出多个可用片段，自动合计时长。","支持本地保存、切换批次和恢复草稿。已审结果可复制到飞书或导出 CSV。"]}]</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta name="description" content="素材审片台 【LanHuAJ】 · 面向 AIGC 审片人、制片人和视频测试人员。逐条评级、标记瑕疵和可用片段，自动将审核与测试结果整理成表格。支持复制到飞书或导出 CSV，自动填表请用网页版和团队的 Windows 填表助手。">
@@ -348,7 +348,7 @@ header h1{margin-right:0}
 <body class="waiting">
 <a href="#stage" class="skip">跳到视频</a>
 <header>
-<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看更新日志和版本">v1.3.3</button><span id="releaseNotice" role="status" aria-live="polite"></span>
+<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看更新日志和版本">v1.3.4</button><span id="releaseNotice" role="status" aria-live="polite"></span>
 <button id="open" class="light"><i data-icon="folder"></i>批次<span class="wide">管理</span></button>
 <label class="work">作品名称<input id="workName" list="works" placeholder="输入或选择作品" autocomplete="off" maxlength="80"><datalist id="works"></datalist></label>
 <div id="counter"><span id="progressLabel"></span><progress value="0" max="1"></progress></div>
@@ -414,7 +414,7 @@ header h1{margin-right:0}
 </div>
 <div class="controls">
 <button id="play" title="播放或暂停 (空格)"><i data-icon="play"></i></button>
-<span class="clock" title="播放位置 / 总时长 · 秒.帧（每秒 60 帧，帧号 00–59）"><b id="now">0.00</b><span class="clockTotal"> / <span id="end">0.00</span></span><small class="timeUnit">60 fps</small></span>
+<span class="clock" title="播放位置 / 总时长 · 秒:帧（每秒 60 帧，帧号 00–59）"><b id="now">00:00</b><span class="clockTotal"> / <span id="end">00:00</span></span><small class="timeUnit">60 fps</small></span>
 <div id="cutInfo"><div id="rangeError" role="status"></div><div id="cuts"></div></div>
 <button id="markIn" title="记录当前时间为入点"><kbd>I</kbd>入点</button>
 <button id="markOut" title="记录当前时间为出点"><kbd>O</kbd>出点</button>
@@ -493,15 +493,16 @@ const tones=['#60dfb2','#79b6ff','#f5bc66','#fa8986'];
 const tags=['人物崩坏','动作异常','台词错误','画面穿帮','运镜问题','剧情错误'];
 const fmt=n=>String(Math.round(n*1000)/1000);
 function displaySeconds(t){
- const n=Number.isFinite(t)?Math.max(0,t):0;
+ const value=Number(t);
+ const n=Number.isFinite(value)?Math.max(0,value):0;
  return (Math.round((n+Number.EPSILON*Math.max(1,n))*100)/100).toFixed(2).padStart(5,'0');
 }
 const timecodeRate=60;
 function clock(seconds){
  const t=Number.isFinite(seconds)?Math.max(0,seconds):0;
- // Account for media timestamps truncated to microseconds at exact frame boundaries.
+ // Allow for timestamps truncated to microseconds at a frame boundary.
  const ticks=Math.floor((t+1e-6)*timecodeRate);
- return Math.floor(ticks/timecodeRate)+'.'+String(ticks%timecodeRate).padStart(2,'0');
+ return String(Math.floor(ticks/timecodeRate)).padStart(2,'0')+':'+String(ticks%timecodeRate).padStart(2,'0');
 }
 let items=[],pos=0,r,visible=[],canStore=true;
 const prefix='review.portable.v1:';
@@ -641,7 +642,7 @@ function mark(start){
   const merged=[];
   for(const pair of [...r.cuts,[a,t]].sort((x,y)=>x[0]-y[0])){
    const last=merged.at(-1);
-   if(last&&pair[0]<=last[1])last[1]=Math.max(last[1],pair[1]);
+   if(last&&pair[0]<last[1])last[1]=Math.max(last[1],pair[1]);
    else merged.push(pair);
   }
   r.cuts=merged;r.start=null;r.loose=null;
@@ -1025,7 +1026,7 @@ function modal(title,html){
 $('close').onclick=()=>$('dialog').close();
 $('help').onclick=()=>modal('审片快捷键','<dl>'+
  [['空格','播放 / 暂停'],['←  /  →','切换素材，保留草稿'],['J  /  L','后退 / 前进 1 秒'],['I  /  O','标记入点 / 出点，可重复多次'],['Delete','删除选中的可用区间'],['Esc','取消正在拖动的区间'],['A  B  C  D','优质、可用、局部可用、不可用。默认评级即保存并换片'],['S','标记或取消最优，可选多条'],['1 – 6','切换对应的瑕疵标签'],['Enter','确定并播放下一条'],['F  /  Esc','切换 / 退出专注模式'],['M','静音 / 恢复声音']].map(([k,t])=>'<dt>'+k+'</dt><dd>'+t+'</dd>').join('')+
- '</dl><p>播放器使用「秒.帧」时间码，每秒 60 帧，帧号从 00 到 59。例如 0.30 表示半秒，0.59 的下一帧为 1.00。可用区间和表格仍按实际秒数计算。</p><p>鼠标靠近画面左右边缘可翻看素材。点击上方文件名直接跳转。A、B、C 默认整段，局部可用请先填秒数再评级。可以只填可用秒数，也可以填开始和结束时间自动计算。鼠标停在「可用」或滑杆上，滚动滚轮即可调节，每格 0.1 秒，上增下减。在进度条上层空白处拖出可用区间。拖两端调整时间，拖中间移动整段。可添加多段，时长自动相加。下层白色进度条用于定位画面。</p><p>点「批次管理」保存并换批。同一浏览器再次打开这个页面，从「历史批次」选择原文件夹或原视频即可继续。请定期导出已确认的结果，清理浏览器数据会清除本地记录。</p>');
+ '</dl><p>播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。标注和表格均使用实际秒数。</p><p>鼠标靠近画面左右边缘可翻看素材。点击上方文件名直接跳转。A、B、C 默认整段，局部可用请先填秒数再评级。可以只填可用秒数，也可以填开始和结束时间自动计算。鼠标停在「可用」或滑杆上，滚动滚轮即可调节，每格 0.1 秒，上增下减。在进度条上层空白处拖出可用区间。拖两端调整时间，拖中间移动整段。可添加多段，时长自动相加。下层白色进度条用于定位画面。</p><p>点「批次管理」保存并换批。同一浏览器再次打开这个页面，从「历史批次」选择原文件夹或原视频即可继续。请定期导出已确认的结果，清理浏览器数据会清除本地记录。</p>');
 body.ondragover=e=>e.preventDefault();
 body.ondrop=e=>{e.preventDefault();if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files)};
 $('meta').onclick=()=>{
