@@ -2,8 +2,8 @@
 <html lang="zh-CN" data-type="software">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1.3.5">
-<script id="releaseData" type="application/json">[{"version":"1.3.5","date":"2026-12-17","title":"记住本地素材，刷新后继续审片","notes":["使用桌面版 Edge 或 Chrome 选择文件夹并允许读取。旧批次需在新版里选一次原文件夹。","刷新后自动尝试恢复当前视频、播放位置和标注。需要授权时，点击「继续上次审核」允许读取。","本机只保存素材关联和审核记录，不上传视频。批次管理中可解除关联，原视频和标注都会保留。"]},{"version":"1.3.4","date":"2026-12-17","title":"修复多段标注和可用总秒数显示","notes":["修复起止和可用秒数显示为 00.00 的问题。开始、结束显示当前选中段，可用显示所有已标区间的总秒数。已有标注无需重做。","播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。标注和表格均使用实际秒数。","连续两段共用同一个起止点时也可分开编辑。重叠部分只算一次。"]},{"version":"1.3.3","date":"2026-12-17","title":"播放器按每秒 60 帧显示","notes":["播放位置和总时长按「秒.帧」显示，不显示分钟。半秒显示为 0.30，0.59 的下一帧是 1.00。","可用秒数、区间和表格导出仍按实际秒数计算。只调整时间码显示，不改变视频本身。"]},{"version":"1.3.2","date":"2026-12-17","title":"播放器恢复小数秒显示","notes":["播放位置和总时长均显示累计秒数，保留两位小数。例如 1.5 秒显示为 01.50，60 秒显示为 60.00。","取消帧号和帧率标签。已有标注、可用区间和表格导出精度不变。"]},{"version":"1.3.1","date":"2026-12-17","title":"播放器改用 24 帧时间码","notes":["播放位置和总时长显示为「秒:帧」，不再显示分钟。帧号从 00 到 23，下一帧进到下一秒。","例如 01:12 表示 1.5 秒。超过一分钟时累计秒数，例如 60:00。","可用区间、时长输入和表格导出仍按秒计算，原有标注保持不变。"]},{"version":"1.3.0","date":"2026-12-17","title":"飞书快速填表（团队版）","notes":["网页版点「飞书填表」，输入团队助手的配对码和指定子表链接，先预览再确认。助手由团队单独分发。","确认时可开启「一键填表」，后续点击会直接写入同一子表。点旁边的下拉箭头可关闭或断开。","只处理已确认的标注，跳过已有不同内容的行，不上传原视频。手动复制和 CSV 仍在「导出结果」里。"]},{"version":"1.2.0","date":"2026-12-17","title":"版本更新日志","notes":["点击左上角版本号，展开任意一条记录，查看当时改了什么。","以后看到「有新版」时，可以先看改动，再选「稍后再说」或刷新。","离线版也能查看下载时已有的更新记录。"]},{"version":"1.1.0","date":"2026-12-17","title":"更新提醒和播放位置恢复","notes":["网页发现新版时只在左上角提示，不会暂停播放或自动刷新。","点击「保存并刷新」后，重新选择原素材即可回到上次的播放位置。","时间轴和可用秒数统一显示两位小数，例如 02.60–04.10 秒。导出精度保持不变。"]},{"date":"2026-12-17","title":"兼容预览更新","notes":["遇到只有声音、没有画面的素材，可选择同名、等长的兼容视频。导出保留原片名。","修复切换「评级后自动下一条」后，I、O 快捷键偶尔失效的问题。","首页补充了复制表格和配合本地 Agent 自动填表的说明。"]},{"date":"2026-12-17","title":"首发版","notes":["可批量导入本地视频，按 A、B、C、D 评级，记录瑕疵和台词。","可在时间轴拖出多个可用片段，自动合计时长。","支持本地保存、切换批次和恢复草稿。已审结果可复制到飞书或导出 CSV。"]}]</script>
+<meta name="app-version" content="1.3.6">
+<script id="releaseData" type="application/json">[{"version":"1.3.6","date":"2026-12-17","title":"可用区间、备注和评级齐全才算已审","notes":["未开始显示红色，缺任一必填项显示黄色，三项齐全自动变绿。瑕疵标签和最优选填。","拖动区间、标入点和出点、直接填可用秒数或选择「整段」均可。D 级请明确选择「0 秒」。","已有标注保留并按新规则检查。只有绿色已审素材计入进度、导出和飞书填表。"]},{"version":"1.3.5","date":"2026-12-17","title":"记住本地素材，刷新后继续审片","notes":["使用桌面版 Edge 或 Chrome 选择文件夹并允许读取。旧批次需在新版里选一次原文件夹。","刷新后自动尝试恢复当前视频、播放位置和标注。需要授权时，点击「继续上次审核」允许读取。","本机只保存素材关联和审核记录，不上传视频。批次管理中可解除关联，原视频和标注都会保留。"]},{"version":"1.3.4","date":"2026-12-17","title":"修复多段标注和可用总秒数显示","notes":["修复起止和可用秒数显示为 00.00 的问题。开始、结束显示当前选中段，可用显示所有已标区间的总秒数。已有标注无需重做。","播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。标注和表格均使用实际秒数。","连续两段共用同一个起止点时也可分开编辑。重叠部分只算一次。"]},{"version":"1.3.3","date":"2026-12-17","title":"播放器按每秒 60 帧显示","notes":["播放位置和总时长按「秒.帧」显示，不显示分钟。半秒显示为 0.30，0.59 的下一帧是 1.00。","可用秒数、区间和表格导出仍按实际秒数计算。只调整时间码显示，不改变视频本身。"]},{"version":"1.3.2","date":"2026-12-17","title":"播放器恢复小数秒显示","notes":["播放位置和总时长均显示累计秒数，保留两位小数。例如 1.5 秒显示为 01.50，60 秒显示为 60.00。","取消帧号和帧率标签。已有标注、可用区间和表格导出精度不变。"]},{"version":"1.3.1","date":"2026-12-17","title":"播放器改用 24 帧时间码","notes":["播放位置和总时长显示为「秒:帧」，不再显示分钟。帧号从 00 到 23，下一帧进到下一秒。","例如 01:12 表示 1.5 秒。超过一分钟时累计秒数，例如 60:00。","可用区间、时长输入和表格导出仍按秒计算，原有标注保持不变。"]},{"version":"1.3.0","date":"2026-12-17","title":"飞书快速填表（团队版）","notes":["网页版点「飞书填表」，输入团队助手的配对码和指定子表链接，先预览再确认。助手由团队单独分发。","确认时可开启「一键填表」，后续点击会直接写入同一子表。点旁边的下拉箭头可关闭或断开。","只处理已确认的标注，跳过已有不同内容的行，不上传原视频。手动复制和 CSV 仍在「导出结果」里。"]},{"version":"1.2.0","date":"2026-12-17","title":"版本更新日志","notes":["点击左上角版本号，展开任意一条记录，查看当时改了什么。","以后看到「有新版」时，可以先看改动，再选「稍后再说」或刷新。","离线版也能查看下载时已有的更新记录。"]},{"version":"1.1.0","date":"2026-12-17","title":"更新提醒和播放位置恢复","notes":["网页发现新版时只在左上角提示，不会暂停播放或自动刷新。","点击「保存并刷新」后，重新选择原素材即可回到上次的播放位置。","时间轴和可用秒数统一显示两位小数，例如 02.60–04.10 秒。导出精度保持不变。"]},{"date":"2026-12-17","title":"兼容预览更新","notes":["遇到只有声音、没有画面的素材，可选择同名、等长的兼容视频。导出保留原片名。","修复切换「评级后自动下一条」后，I、O 快捷键偶尔失效的问题。","首页补充了复制表格和配合本地 Agent 自动填表的说明。"]},{"date":"2026-12-17","title":"首发版","notes":["可批量导入本地视频，按 A、B、C、D 评级，记录瑕疵和台词。","可在时间轴拖出多个可用片段，自动合计时长。","支持本地保存、切换批次和恢复草稿。已审结果可复制到飞书或导出 CSV。"]}]</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="page-type" content="software"><meta name="site-kind" content="software">
 <meta name="description" content="素材审片台 【LanHuAJ】 · 面向 AIGC 审片人、制片人和视频测试人员。逐条评级、标记瑕疵和可用片段，自动将审核与测试结果整理成表格。支持复制到飞书或导出 CSV，自动填表请用网页版和团队的 Windows 填表助手。">
@@ -202,7 +202,7 @@ progress{appearance:none;border:none}
 #line{position:absolute;top:31px;height:4px;left:0;right:0}
 #seek{top:23px;left:-6px;width:calc(100% + 12px);height:20px}
 #ranges{position:relative;top:1px;display:block;height:22px;touch-action:none;user-select:none;cursor:crosshair;background:repeating-linear-gradient(to right,#7b828e65 0 1px,transparent 1px var(--tick,10%)) left bottom / 100% 6px no-repeat,#20242b;box-shadow:inset 0 0 0 1px #363c46;border-radius:4px}
-#ranges.empty::before{content:"拖动标记可用区间";position:absolute;inset:0;color:#a2acb8;font:11px/21px "Microsoft YaHei UI",sans-serif;text-align:center;pointer-events:none;letter-spacing:1px}
+#ranges.empty::before{content:attr(data-hint);position:absolute;inset:0;color:#a2acb8;font:11px/21px "Microsoft YaHei UI",sans-serif;text-align:center;pointer-events:none;letter-spacing:1px}
 #ranges:hover{box-shadow:inset 0 0 0 1px #58656d}
 #ranges .interval{position:absolute;top:0;bottom:0;background:#23594f;color:#caf9ec;border-radius:4px;box-shadow:inset 0 0 0 1px #4f9c8c;display:flex;align-items:center;justify-content:center;cursor:grab;min-width:2px;container-type:inline-size}
 #ranges .interval.selected{background:#266f60;box-shadow:inset 0 0 0 1px var(--green);z-index:1}
@@ -355,7 +355,7 @@ header h1{margin-right:0}
 <body class="waiting">
 <a href="#stage" class="skip">跳到视频</a>
 <header>
-<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看更新日志和版本">v1.3.5</button><span id="releaseNotice" role="status" aria-live="polite"></span>
+<h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M8 9h6l-3 5H5zm8 0h5l-3 5h-5zm7 0h5l-3 5h-5zM6 16h19v8H6z" fill="#101615"/></svg><span class="brandName">素材审片台<span class="byline">【LanHuAJ】</span></span></h1><button id="releaseButton" type="button" aria-haspopup="dialog" title="查看更新日志和版本">v1.3.6</button><span id="releaseNotice" role="status" aria-live="polite"></span>
 <button id="open" class="light"><i data-icon="folder"></i>批次<span class="wide">管理</span></button>
 <label class="work">作品名称<input id="workName" list="works" placeholder="输入或选择作品" autocomplete="off" maxlength="80"><datalist id="works"></datalist></label>
 <div id="counter"><span id="progressLabel"></span><progress value="0" max="1"></progress></div>
@@ -439,7 +439,7 @@ header h1{margin-right:0}
         <label>结束<span class="timeDigits"><input id="toSec" placeholder="选填" inputmode="decimal" type="number" step="0.001" min="0" aria-label="结束秒数（选填）"><span class="displayTime" aria-hidden="true"></span></span></label>
       </div>
       <div id="totalBox">
-        <label>可用<span class="timeDigits"><input id="useSec" inputmode="decimal" type="number" step="0.001" min="0" aria-label="可用秒数"><span class="displayTime" aria-hidden="true"></span></span>秒</label>
+        <label>可用<span class="timeDigits"><input id="useSec" placeholder="必填" inputmode="decimal" type="number" step="0.001" min="0" aria-label="可用秒数"><span class="displayTime" aria-hidden="true"></span></span>秒</label>
         <button id="openDuration" aria-label="选择可用秒数" aria-expanded="false" aria-controls="drawer"><i data-icon="down"></i></button>
         <div id="drawer" hidden>
           <div class="sliderHead"><b>可用秒数</b><span id="length"></span></div>
@@ -448,14 +448,14 @@ header h1{margin-right:0}
         </div>
       </div>
     </div>
-    <button id="clear" title="重置为整段" aria-label="重置为整段">↺</button>
+    <button id="clear" title="清除可用区间" aria-label="清除可用区间">↺</button>
   </div>
-  <textarea id="note" rows="1" aria-label="备注 / 台词" placeholder="备注 / 台词"></textarea>
+  <textarea id="note" rows="1" aria-label="备注 / 台词" placeholder="备注 / 台词（必填）"></textarea>
   <div id="optionsBar">
     <button id="best" title="标记为最优，可多选 (S)"><i data-icon="star"></i>最优</button>
     <label><input type="checkbox" id="autoNext" checked>评级后自动下一条</label>
   </div>
-  <div id="tags" role="group" aria-label="瑕疵标签，可多选"></div>
+  <div id="tags" role="group" aria-label="瑕疵标签，选填，可多选"></div>
   <div id="gradeBar">
     <div id="grades" role="group" aria-label="质量等级"></div>
     <button id="confirm" class="primary" hidden>确定</button>
@@ -522,7 +522,7 @@ function progress(){
  const p=document.querySelector('progress');p.max=items.length;p.value=count;
  $('saved').textContent=canStore?'本地自动保存':'本地保存失败，请及时导出';
  $('saved').className=canStore?'':'warn';
- $('state').textContent=r.done?'已确认':r.dirty?'未审完':'待审';
+ $('state').textContent=r.done?'已审':draftHint(r)||'待审';
  $('state').className=r.done?'done':r.dirty?'draft':'todo';
 }
 
@@ -558,8 +558,9 @@ function matches(item){
 function labelRow(i){
  const el=$('row'+i);if(!el)return;
  const d=items[i].data;
+ el.title=[items[i].path,draftHint(d)].filter(Boolean).join(' · ');
  el.setAttribute('aria-current',i===pos);el.dataset.status=d.done?'done':d.dirty?'draft':'todo';
- el.querySelector('.desc span').textContent=[String(i+1).padStart(2,'0'),d.duration?clock(d.duration):'',d.done?'已审 '+d.grade:d.dirty?'未审完':'待审',d.best?'★':''].filter(Boolean).join('  ·  ');
+ el.querySelector('.desc span').textContent=[String(i+1).padStart(2,'0'),d.duration?clock(d.duration):'',d.done?'已审 '+d.grade:d.dirty?('未审完 '+d.grade).trim():'待审',d.best?'★':''].filter(Boolean).join('  ·  ');
 }
 function renderList(scroll=false){
  thumbs.disconnect();$('list').replaceChildren();
@@ -596,8 +597,43 @@ function go(i,autoplay,rebuild=false){
  if(rebuild)renderList(true);else{labelRow(old);labelRow(i);scrollRow();updateArrows()}
  renderFields();syncTime();progress();savePosition(false);
 }
+// Derive completion from the annotations so that old batches and new edits agree.
+function markedRange(d){
+ if(d.invalid||d.start!=null)return false;
+ if(d.grade==='D'||d.zero)return d.zero===true&&(!d.grade||d.grade==='D');
+ const limit=roundTime(d.duration);
+ if(d.cuts?.length)return d.cuts.every(([a,b],i,all)=>
+  Number.isFinite(a)&&Number.isFinite(b)&&a>=0&&b>a&&b<=limit&&(!i||a>=all[i-1][1]));
+ const part=d.loose;
+ return !!part&&Number.isFinite(part.len)&&part.len>0&&part.len<=limit&&
+   (part.direct===true||part.a==null&&part.b==null);
+}
+function missingReview(d){
+ const missing=[];
+ if(!markedRange(d))missing.push(d.grade==='D'?'0 秒':'可用区间');
+ if(!d.note?.trim())missing.push('备注');
+ if(!Object.hasOwn(grades,d.grade))missing.push('评级');
+ return missing;
+}
+function reviewState(d,edited=false){
+ const touched=edited||d.done||d.dirty||d.grade||d.note?.trim()||d.cuts?.length||
+   d.loose||d.zero||d.invalid||d.start!=null||d.tags?.length||d.best;
+ d.done=missingReview(d).length===0;
+ d.dirty=!d.done&&!!touched;
+ return d;
+}
+function refreshReview(record){
+ for(const row of record?.rows||[])reviewState(row.data);
+ return record;
+}
+function draftHint(d){
+ return d.dirty?'未审完 · 缺'+missingReview(d).join('、'):'';
+}
 function changed(){
- r.done=false;r.dirty=true;persist(items[pos]);labelRow(pos);progress();
+ reviewState(r,true);persist(items[pos]);
+ if($('filter').value!=='all'&&matches(items[pos])!==visible.includes(pos))renderList();
+ else labelRow(pos);
+ progress();
 }
 function renderFields(){
  $('group').textContent=r.meta.filter(Boolean).join(' / ')||'场次信息';
@@ -617,9 +653,10 @@ function grade(g){
  if(!$('error').hidden||!v.videoWidth||v.readyState<1||v.error)return tell('等待视频加载');
  if(g!=='D'&&r.invalid)return tell('请检查可用秒数');
  flashGrade(g);r.grade=g;
- if(g==='D'){r.best=false;r.invalid=null;r.loose=null}
+ if(g==='D'){r.best=false;r.invalid=null;r.start=null}
+ else r.zero=false;
  changed();renderFields();
- if($('autoNext').checked)confirmClip();
+ if($('autoNext').checked)confirmClip(true);
 }
 function tag(i){
  const t=tags[i];r.tags=r.tags.includes(t)?r.tags.filter(x=>x!==t):[...r.tags,t];
@@ -634,13 +671,13 @@ $('best').onclick=()=>{r.best=!r.best;changed();renderFields()};
 $('note').oninput=()=>{r.note=$('note').value;changed()};
 function mark(start){
  if(!r.duration||v.readyState<1)return tell('等待视频加载');
- if(r.grade==='D')r.grade='';
- r.invalid=null;editing=-1;
  const t=Number(fmt(v.currentTime));
+ if(!start&&t<=(r.start??r.loose?.a??0))return tell('出点需要晚于入点');
+ if(r.grade==='D')r.grade='';
+ r.zero=false;r.invalid=null;editing=-1;
  if(start){r.start=t}
  else {
   const a=r.start??r.loose?.a??0;
-  if(t<=a)return tell('出点需要晚于入点');
   const merged=[];
   for(const pair of [...r.cuts,[a,t]].sort((x,y)=>x[0]-y[0])){
    const last=merged.at(-1);
@@ -655,7 +692,7 @@ let editing=-1;
 const from=$('fromSec'),to=$('toSec'),seconds=$('useSec');
 const roundTime=n=>Number(fmt(n));
 function totalSeconds(d){
- if(d.grade==='D')return 0;
+ if(d.grade==='D'||d.zero)return 0;
  if(d.cuts.length)return roundTime(d.cuts.reduce((sum,[a,b])=>sum+b-a,0));
  return roundTime(d.loose?.len??d.duration);
 }
@@ -689,11 +726,13 @@ function editRange(kind){
  const others=r.cuts.filter((_,i)=>i!==idx);
  const rest=roundTime(others.reduce((n,[x,y])=>n+y-x,0));
  const byLength=kind==='duration';
+ if(byLength&&length===0&&(!r.grade||r.grade==='D')&&!r.cuts.length)return setZero();
+ if(!byLength&&a==null&&b==null&&!others.length)return resetCuts();
  if(r.grade==='D')r.grade='';
+ r.zero=false;
  let error='';
  let len=byLength?(length==null?null:roundTime(length-rest)):roundTime((b??dur)-(a??0));
  if(byLength&&a!=null&&b!=null&&len!=null)b=roundTime(a+len);
- if(!byLength&&a==null&&b==null)len=length??dur;
  if(others.length&&(a==null||b==null))error='多段区间须填写起止秒数';
  else if(len==null||len<=0||len>dur||a!=null&&(a<0||roundTime(a+len)>dur)||b!=null&&(b>dur||b<len))error='请检查起止与总秒数，原片 '+fmt(dur)+' 秒';
  else if(others.some(([x,y])=>a<y&&b>x))error='区间有重叠，请调整起止秒数';
@@ -706,7 +745,7 @@ function editRange(kind){
    const pair=[a,b];
    r.cuts=[...others,pair].sort((x,y)=>x[0]-y[0]);editing=r.cuts.indexOf(pair);r.loose=null;
   }else{
-   r.loose={a,b,len};r.cuts=[];editing=-1;
+   r.loose={a,b,len,direct:byLength};r.cuts=[];editing=-1;
   }
  }
  changed();renderFields();
@@ -721,11 +760,20 @@ for(const input of [from,to,seconds]){
  };
 }
 function resetCuts(){
- if(r.grade==='D')r.grade='';
+ r.zero=false;
  editing=-1;r.start=null;r.invalid=null;r.loose=null;r.cuts=[];changed();renderFields();
 }
+function setZero(){
+ if(r.grade&&r.grade!=='D')r.grade='';
+ r.zero=true;r.invalid=null;r.start=null;r.loose=null;r.cuts=[];editing=-1;changed();renderFields();
+}
 function setSeconds(n){
- if(n===0)return resetCuts();
+ if(n===0)return setZero();
+ if(n==='all'){
+  if(r.grade==='D')r.grade='';
+  r.zero=false;r.start=null;r.loose=null;r.invalid=null;r.cuts=[[0,roundTime(r.duration)]];editing=0;
+  changed();renderFields();return;
+ }
  seconds.value=fmt(n);editRange('duration');
 }
 slider.oninput=()=>setSeconds(Number(slider.value));
@@ -736,12 +784,12 @@ box.addEventListener('wheel',e=>{
  const current=seconds.value===''?totalSeconds(r):Number(seconds.value);
  const delta=e.deltaY<0?0.1:-0.1;
  const next=Math.min(+slider.max,Math.max(+slider.min,roundTime(current+delta)));
- if(next===current)return;
+ if(next===current&&markedRange(r))return;
  if(document.activeElement===from||document.activeElement===to)document.activeElement.blur();
  setSeconds(next);
 },{passive:false});
-for(const n of [1,2,3,5,0]){
- const b=btn(n?n+' 秒':'整段',()=>{setSeconds(n);drawer(false)});
+for(const n of [0,1,2,3,5,'all']){
+ const b=btn(n==='all'?'整段':n+' 秒',()=>{setSeconds(n);drawer(false)});
  b.dataset.seconds=n;$('quick').append(b);
 }
 // 上层编辑可用区间，下层保留原生播放定位。
@@ -790,7 +838,7 @@ track.onpointerdown=e=>{
  const node=e.target.closest('.interval');
  const i=node?Number(node.dataset.index):-1;
  const t=trackTime(e.clientX);
- const original={cuts:r.cuts,loose:r.loose,start:r.start,invalid:r.invalid,grade:r.grade};
+ const original={cuts:r.cuts,loose:r.loose,start:r.start,invalid:r.invalid,grade:r.grade,zero:r.zero};
  const slot=i>=0?i:r.cuts.filter(c=>c[1]<=t).length;
  const low=original.cuts[slot-1]?.[1]??0;
  const high=original.cuts[slot+(i>=0?1:0)]?.[0]??roundTime(r.duration);
@@ -830,7 +878,7 @@ track.onpointermove=e=>{
   cuts[slot]=[a,b];
  }
  drag.moved=true;editing=slot;
- r.cuts=cuts;r.start=null;r.invalid=null;r.loose=null;
+ r.cuts=cuts;r.start=null;r.invalid=null;r.loose=null;r.zero=false;
  if(r.grade==='D')r.grade='';
  v.currentTime=part==='left'||part==='move'||(part==='new'&&t<drag.t)?a:b;
  renderCuts();syncTime();
@@ -862,26 +910,28 @@ function renderCuts(){
  const [a,b]=r.start!=null?[r.start,null]:r.cuts[idx]||[r.loose?.a??null,r.loose?.b??null];
  const total=totalSeconds(r);
  const invalid=r.invalid;
+ const marked=markedRange(r);
+ track.dataset.hint=r.zero?'已标记 0 秒':isD?'请选择 0 秒确认不可用':marked&&!r.cuts.length?'已标记可用 '+displaySeconds(total)+' 秒':'拖动标记可用区间';
  const val=x=>x==null?'':fmt(x);
- const fields=[[from,invalid?.a??val(a)],[to,invalid?.b??val(b)],[seconds,invalid?.len??(r.start!=null?'':fmt(total))]];
+ const fields=[[from,invalid?.a??val(a)],[to,invalid?.b??val(b)],[seconds,invalid?.len??(r.start!=null||!marked&&!r.loose?'':fmt(total))]];
  for(const [el,value] of fields){
   el.max=dur;el.disabled=!dur;
-  if(el!==document.activeElement)el.value=isD?(el===seconds?'0':''):value;
+  if(el!==document.activeElement)el.value=isD?(el===seconds&&r.zero?'0':''):value;
   el.nextElementSibling.textContent=el.value===''||invalid?'':displaySeconds(el.value);
  }
  $('rangeError').textContent=invalid?.error||'';
  $('ranges').replaceChildren();$('cuts').replaceChildren();
- $('clear').disabled=!invalid&&r.start==null&&!r.cuts.length&&!r.loose&&!isD;
+ $('clear').disabled=!invalid&&r.start==null&&!r.cuts.length&&!r.loose&&!r.zero;
  $('length').textContent=displaySeconds(total)+' / '+displaySeconds(dur)+' 秒';
- const rest=r.cuts.reduce((n,[x,y],i)=>i===idx?n:n+y-x,0);
+ const rest=isD?0:r.cuts.reduce((n,[x,y],i)=>i===idx?n:n+y-x,0);
  const nextCut=r.cuts[idx+1]?.[0]??dur;
- const max=roundTime(rest+(a!=null?nextCut-a:(b??dur)));
+ const max=isD?dur:roundTime(rest+(a!=null?nextCut-a:(b??dur)));
  slider.min=roundTime(rest+0.1);slider.max=Math.max(+slider.min,max);
  slider.value=total;slider.disabled=!dur||max<+slider.min;
  for(const button of $('quick').children){
-   const n=Number(button.dataset.seconds);
-   button.disabled=!dur||!!n&&(n>max||n<=rest);
-   button.setAttribute('aria-pressed',!isD&&!invalid&&r.start==null&&(n?total===n&&total!==dur:total===dur));
+   const full=button.dataset.seconds==='all',n=Number(button.dataset.seconds);
+   button.disabled=!dur||n>0&&(n>max||n<=rest);
+   button.setAttribute('aria-pressed',!!marked&&(full?total===dur:n===0?!!r.zero:total===n&&total!==dur));
  }
  if(isD){track.classList.add('empty');return}
  paintTrack(dur,idx);
@@ -1001,26 +1051,27 @@ $('focus').onclick=()=>cinema(!body.classList.contains('cinema'));
 if(innerWidth<=1120)body.classList.add('noList');
 window.matchMedia('(max-width:1120px)').onchange=e=>body.classList.toggle('noList',e.matches);
 
-function confirmClip(){
+function confirmClip(auto=false){
  if(!r.grade)return tell('请先选择质量等级 A、B、C 或 D');
  if(!$('error').hidden||!v.videoWidth||!r.duration||v.readyState<1||v.error)return tell('视频尚未加载成功，请检查素材');
  if(r.grade!=='D'&&r.start!=null)return tell('请按 O 结束当前区间，或取消入点');
  if(r.grade!=='D'&&r.invalid)return tell('请检查可用秒数');
- if(r.grade==='D'){r.cuts=[];r.start=null;r.invalid=null;r.loose=null}
- r.dirty=false;r.done=true;persist(items[pos]);progress();labelRow(pos);
+ reviewState(r,true);persist(items[pos]);progress();labelRow(pos);
+ const hint=draftHint(r);
+ if(hint&&auto!==true)return tell(hint);
  const next=neighbor(1);
  if($('filter').value!=='all')renderList();
- if(next!=null){go(next,true);return}
+ if(next!=null){go(next,true);if(hint)tell('上一条'+hint);return}
  v.pause();
  const pending=items.findIndex(x=>!x.data.done);
  modal(pending<0?'这批素材已审完':'已到列表末尾',
- '<p>已确认 '+items.filter(x=>x.data.done).length+' 条，还有 '+items.filter(x=>!x.data.done).length+' 条待审。</p><div class="actions">'+(pending<0?'':'<button id="pending" class="primary">继续待审</button>')+'<button class="light" id="finish">导出结果</button><button class="primary" id="finishNext">保存并换批</button><button class="removeBatch" id="finishDelete">删除本批记录</button></div>');
+ '<p>已审 '+items.filter(x=>x.data.done).length+' 条，未审完 '+items.filter(x=>x.data.dirty).length+' 条，待审 '+items.filter(x=>!x.data.done&&!x.data.dirty).length+' 条。</p><div class="actions">'+(pending<0?'':'<button id="pending" class="primary">继续审核</button>')+'<button class="light" id="finish">导出结果</button><button class="primary" id="finishNext">保存并换批</button><button class="removeBatch" id="finishDelete">删除本批记录</button></div>');
  if(pending>=0)$('pending').onclick=()=>{$('dialog').close();$('filter').value='all';$('query').value='';go(pending,true,true)};
  $('finish').onclick=exportsPanel;
  $('finishNext').onclick=()=>exitBatch(true);
  $('finishDelete').onclick=()=>deleteBatch(active);
 }
-$('confirm').onclick=confirmClip;
+$('confirm').onclick=()=>confirmClip();
 function modal(title,html){
  v.pause();$('title').textContent=title;$('content').innerHTML=html;
  if(!$('dialog').open)$('dialog').showModal();
@@ -1028,7 +1079,7 @@ function modal(title,html){
 $('close').onclick=()=>$('dialog').close();
 $('help').onclick=()=>modal('审片快捷键','<dl>'+
  [['空格','播放 / 暂停'],['←  /  →','切换素材，保留草稿'],['J  /  L','后退 / 前进 1 秒'],['I  /  O','标记入点 / 出点，可重复多次'],['Delete','删除选中的可用区间'],['Esc','取消正在拖动的区间'],['A  B  C  D','优质、可用、局部可用、不可用。默认评级即保存并换片'],['S','标记或取消最优，可选多条'],['1 – 6','切换对应的瑕疵标签'],['Enter','确定并播放下一条'],['F  /  Esc','切换 / 退出专注模式'],['M','静音 / 恢复声音']].map(([k,t])=>'<dt>'+k+'</dt><dd>'+t+'</dd>').join('')+
- '</dl><p>播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。标注和表格均使用实际秒数。</p><p>鼠标靠近画面左右边缘可翻看素材。点击上方文件名直接跳转。A、B、C 默认整段，局部可用请先填秒数再评级。可以只填可用秒数，也可以填开始和结束时间自动计算。鼠标停在「可用」或滑杆上，滚动滚轮即可调节，每格 0.1 秒，上增下减。在进度条上层空白处拖出可用区间。拖两端调整时间，拖中间移动整段。可添加多段，时长自动相加。下层白色进度条用于定位画面。</p><p>在桌面版 Edge 或 Chrome 中选择文件夹，允许读取后，刷新可继续审核。权限到期时，点「继续上次审核」重新授权。可在「批次管理」中解除关联或保存并换批。请定期导出已确认的结果，清理浏览器数据会清除本地记录。</p>');
+ '</dl><p>播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。标注和表格均使用实际秒数。</p><p>鼠标靠近画面左右边缘可翻看素材。点击上方文件名直接跳转。可用区间、备注和评级三项齐全才算已审。未审完显示黄色，不计入导出。瑕疵标签和最优选填。整条可用请在秒数菜单选「整段」，D 级请选「0 秒」。可以只填可用秒数，也可以填开始和结束时间自动计算。鼠标停在「可用」或滑杆上，滚动滚轮即可调节，每格 0.1 秒，上增下减。在进度条上层空白处拖出可用区间。拖两端调整时间，拖中间移动整段。可添加多段，时长自动相加。下层白色进度条用于定位画面。</p><p>在桌面版 Edge 或 Chrome 中选择文件夹，允许读取后，刷新可继续审核。权限到期时，点「继续上次审核」重新授权。可在「批次管理」中解除关联或保存并换批。请定期导出已确认的结果，清理浏览器数据会清除本地记录。</p>');
 body.ondragover=e=>e.preventDefault();
 
 $('meta').onclick=()=>{
@@ -1084,7 +1135,7 @@ function table(mode,source=items,title=workInput.value.trim()){
 }
 function exportsPanel(){
  const count=items.filter(x=>x.data.done).length;
- modal('导出审核结果','<p id="exportWork"></p><p>原片时长和可用秒数分别导出。标记的起止时间会写入备注。</p><p>按导入顺序导出全部已确认素材，共 '+count+' 条。待审和草稿不包含在内。</p>'+
+ modal('导出审核结果','<p id="exportWork"></p><p>原片时长和可用秒数分别导出。标记的起止时间会写入备注。</p><p>按导入顺序导出已审素材，共 '+count+' 条。缺可用区间、备注或评级的素材不会导出。</p>'+
  '<select id="layout" aria-label="导出列"><option value="nine">9 列 · 连续列，适合空表</option><option value="ten">10 列 · D 列留空</option><option value="five">仅 F–J · 时长至备注</option></select>'+
  '<p id="advice"></p><div class="actions"><button id="copy" class="primary">复制到飞书</button><button id="csv" class="light">下载 CSV</button></div><p id="feedback" role="status"></p>');
  $('exportWork').textContent=workInput.value.trim()?'首列作品名称 · '+workInput.value.trim():'首列沿用每条素材的剧本 / 剧集';
@@ -1144,7 +1195,7 @@ let active=null, pickerTarget=null, nextIsNew=false;
 function batchList(){
  try{
   return Object.keys(localStorage).filter(k=>k.startsWith(prefix+historyKey))
-   .map(k=>read(k.slice(prefix.length))).filter(b=>b?.rows?.length)
+   .map(k=>refreshReview(read(k.slice(prefix.length)))).filter(b=>b?.rows?.length)
    .sort((a,b)=>b.updated-a.updated);
  }catch{canStore=false;return []}
 }
@@ -1215,6 +1266,7 @@ function loadBatch(rows,target=null,forceNew=false){
    meta:match?[match[1],match[2],match[3]]:['','',''],grade:'',best:false,tags:[],note:'',cuts:[],start:null,duration:0,done:false,dirty:false
   };
  });
+ for(const item of rows)reviewState(item.data);
  record.rows=rows.map(({name,key,data})=>({name,key,data}));
  active=record;items=rows;nextIsNew=false;
  sessionFiles.set(record.id,rows.map(({file,name,path})=>({file,name,path})));
@@ -1578,7 +1630,7 @@ v.addEventListener('pause',()=>savePosition(false));
    }
    check.textContent=session?'读取并预览':'连接并预览';
    check.disabled=!rows.length;
-   if(!rows.length)status('还没有已确认的标注，请先给视频评级。',true);
+   if(!rows.length)status('还没有已审素材，请补齐可用区间、备注和评级。',true);
    $('sheetFastLabel').hidden=!fast;
    enable.checked=fast;
   }
@@ -1854,7 +1906,7 @@ $('history').addEventListener('click',()=>{++opening;linkStatus('')});
 $('releaseButton').addEventListener('click',()=>{++opening;linkStatus('')});
 showHome();
 const lastPoint=tabPoint();
-const pendingBatch=lastPoint&&read(historyKey+lastPoint.id);
+const pendingBatch=lastPoint&&refreshReview(read(historyKey+lastPoint.id));
 if(pendingBatch){
  setHomeAction(pendingBatch);
  $('resumeInfo').textContent='上次  '+batchName(pendingBatch)+'　'+batchProgress(pendingBatch);
