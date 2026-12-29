@@ -428,12 +428,12 @@ header h1{margin-right:0}
 </div>
 <div class="controls">
 <button id="play" title="播放或暂停 (空格)"><i data-icon="play"></i></button>
-<span class="clock" title="播放位置 / 总时长 · 秒:帧（每秒 60 帧，帧号 00–59）"><b id="now">00:00</b><span class="clockTotal"> / <span id="end">00:00</span></span><small class="timeUnit">60 fps</small></span>
+<span class="clock" title="播放位置 / 总时长 · 秒.帧"><b id="now">00.00</b><span class="clockTotal"> / <span id="end">00.00</span></span><small class="timeUnit">60 fps</small></span>
 <div id="cutInfo"><div id="rangeError" role="status"></div><div id="cuts"></div></div>
 <button id="markIn" title="记录当前时间为入点"><kbd>I</kbd>入点</button>
 <button id="markOut" title="记录当前时间为出点"><kbd>O</kbd>出点</button>
 <div class="grow"></div>
-<select id="speed" aria-label="播放倍速"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+<button id="fpsPick" title="设置秒.帧">24 fps</button><select id="speed" aria-label="播放倍速"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
 <button id="mute" title="静音或取消静音 (M)"><i data-icon="volume"></i></button>
 </div>
 </div>
@@ -441,11 +441,11 @@ header h1{margin-right:0}
   <div id="segments">
     <div class="times">
       <div class="endpoints">
-        <label>开始<span class="timeDigits"><input id="fromSec" placeholder="选填" inputmode="decimal" type="number" step="0.001" min="0" aria-label="开始秒数（选填）"><span class="displayTime" aria-hidden="true"></span></span></label>
-        <label>结束<span class="timeDigits"><input id="toSec" placeholder="选填" inputmode="decimal" type="number" step="0.001" min="0" aria-label="结束秒数（选填）"><span class="displayTime" aria-hidden="true"></span></span></label>
+        <label>开始<span class="timeDigits"><input id="fromSec" placeholder="选填" inputmode="decimal" type="text" title="累计秒.帧" aria-label="开始秒数（选填）"><span class="displayTime" aria-hidden="true"></span></span></label>
+        <label>结束<span class="timeDigits"><input id="toSec" placeholder="选填" inputmode="decimal" type="text" title="累计秒.帧" aria-label="结束秒数（选填）"><span class="displayTime" aria-hidden="true"></span></span></label>
       </div>
       <div id="totalBox">
-        <label>可用<span class="timeDigits"><input id="useSec" placeholder="必填" inputmode="decimal" type="number" step="0.001" min="0" aria-label="可用秒数"><span class="displayTime" aria-hidden="true"></span></span>秒</label>
+        <label>可用<span class="timeDigits"><input id="useSec" placeholder="必填" inputmode="decimal" type="text" title="累计秒.帧" aria-label="可用秒数"><span class="displayTime" aria-hidden="true"></span></span>秒</label>
         <button id="openDuration" aria-label="选择可用秒数" aria-expanded="false" aria-controls="drawer"><i data-icon="down"></i></button>
         <div id="drawer" hidden>
           <div class="sliderHead"><b>可用秒数</b><span id="length"></span></div>
@@ -505,19 +505,104 @@ function tell(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(t
 const grades={A:'优质',B:'可用',C:'局部可用',D:'不可用'};
 const tones=['#60dfb2','#79b6ff','#f5bc66','#fa8986'];
 const tags=['人物崩坏','动作异常','台词错误','画面穿帮','运镜问题','剧情错误'];
-const fmt=n=>String(Math.round(n*1000)/1000);
-function displaySeconds(t){
- const value=Number(t);
- const n=Number.isFinite(value)?Math.max(0,value):0;
- return (Math.round((n+Number.EPSILON*Math.max(1,n))*100)/100).toFixed(2).padStart(5,'0');
+// Seconds remain the storage and rendering unit. Only human timecodes use a frame base.
+const frameClock=(()=>{
+ let rate=24
+ const key='lanhuaj.displayFps.v1'
+ const valid=n=>Number.isInteger(n)&&n>=1&&n<=100
+ try{const n=Number(localStorage.getItem(key));if(valid(n))rate=n}catch{}
+ const pad=n=>String(n).padStart(2,'0')
+ function format(t){
+  if(t==null||t===''||!Number.isFinite(+t))return ''
+  const f=Math.round(Math.max(0,+t)*rate)
+  return pad(Math.floor(f/rate))+'.'+pad(f%rate)
+ }
+ function parse(str){
+  const m=/^(\d+)(?:[.:](\d{1,2}))?$/.exec(String(str).trim())
+  if(!m||Number(m[2]||0)>=rate)return NaN
+  return +m[1]+Number(m[2]||0)/rate
+ }
+ function read(input){
+  const v=parse(input.value)
+  input.setCustomValidity(input.value&&!Number.isFinite(v)?'请输入秒.帧，帧位 00–'+pad(rate-1):'')
+  if(!input.validity.valid)input.reportValidity()
+  return Number.isFinite(v)?v:''
+ }
+ function set(n){
+  if(!valid(n))return false
+  rate=n
+  try{localStorage.setItem(key,n)}catch{}
+  return true
+ }
+ function choose(){
+  const s=prompt('秒.帧 · 每秒帧数（1–100 整数）\n常用 24、25、30、50、60。切换只换算读数。',rate)
+  if(s===null)return false
+  if(set(Number(s)))return true
+  alert('请输入 1 至 100 的整数帧率')
+  return false
+ }
+ return {format,parse,read,choose,set,get rate(){return rate}}
+})()
+
+const displaySeconds=frameClock.format,clock=displaySeconds,fmt=displaySeconds
+const rateText=n=>String(+n.toFixed(3)),rawRate=()=>items[pos]?.fps||0
+const fps=()=>frameClock.rate
+const refreshClock=()=>{if(r){renderCuts();syncTime()}progress()}
+async function fileFrameRate(f,meta={}){
+ if(!/\.(mp4|mov|m4v)$/i.test(f.name))return 0
+ const read=async (start,n)=>new DataView(await f.slice(start,start+n).arrayBuffer())
+ function box(v,p,end){
+ if(p+8>v.byteLength)return
+ const type=v.getUint32(p+4)
+ let size=v.getUint32(p),head=8
+ if(size===1){if(p+16>v.byteLength)return;size=Number(v.getBigUint64(p+8));head=16}
+ if(!size)size=end-p
+ if(!Number.isSafeInteger(size)||size<head||p+size>end)return
+ return {type,lo:p+head,hi:p+size}
+ }
+ let v
+ for(let p=0,n=0;n<128&&p+8<=f.size;n++){
+ const a=box(await read(p,16),0,f.size-p)
+ if(!a)return 0
+ if(a.type===0x6d6f6f76){
+ if(a.hi-a.lo>16777216)return 0
+ v=await read(p+a.lo,a.hi-a.lo);break
+ }
+ p+=a.hi
+ }
+ if(!v)return 0
+ function* boxes(b,type){
+ if(!b)return
+ for(let p=b.lo;p+8<=b.hi;){
+ const a=box(v,p,b.hi);if(!a)return
+ if(a.type===type)yield a
+ p=a.hi
+ }
+ }
+ const child=(b,t)=>boxes(b,t).next().value
+ for(const track of boxes({lo:0,hi:v.byteLength},0x7472616b)){
+ const media=child(track,0x6d646961),handler=child(media,0x68646c72),md=child(media,0x6d646864)
+ if(!handler||handler.lo+12>handler.hi||v.getUint32(handler.lo+8)!==0x76696465||!md)continue
+ const offset=md.lo+(v.getUint8(md.lo)===1?20:12)
+ if(offset+4>md.hi)continue
+ const timescale=v.getUint32(offset)
+ const stts=child(child(child(media,0x6d696e66),0x7374626c),0x73747473)
+ if(!stts||stts.lo+8>stts.hi)continue
+ const count=v.getUint32(stts.lo+4)
+ if(!count||stts.lo+8+count*8>stts.hi)continue
+ let frames=0,ticks=0,deltas=new Set()
+ for(let i=0;i<count;i++){
+ const p=stts.lo+8+i*8,n=v.getUint32(p)
+ if(n)deltas.add(v.getUint32(p+4));frames+=n;ticks+=n*v.getUint32(p+4)
+ }
+ const rate=timescale*frames/ticks
+ if(rate>=1&&rate<300){meta.rateKind=deltas.size===1?'fixed':'variable';meta.frameCount=frames;return rate}
+ }
+ return 0
 }
-const timecodeRate=60;
-function clock(seconds){
- const t=Number.isFinite(seconds)?Math.max(0,seconds):0;
- // Allow for timestamps truncated to microseconds at a frame boundary.
- const ticks=Math.floor((t+1e-6)*timecodeRate);
- return String(Math.floor(ticks/timecodeRate)).padStart(2,'0')+':'+String(ticks%timecodeRate).padStart(2,'0');
-}
+const fpsPick=document.getElementById('fpsPick')
+fpsPick.textContent=frameClock.rate+' fps'
+fpsPick.onclick=()=>{if(frameClock.choose()){fpsPick.textContent=frameClock.rate+' fps';refreshClock()}}
 let items=[],pos=0,r,visible=[],canStore=true;
 const prefix='review.portable.v1:';
 function read(k){try{return JSON.parse(localStorage.getItem(prefix+k))}catch{canStore=false;return null}}
@@ -679,7 +764,7 @@ $('best').onclick=()=>{r.best=!r.best;changed();renderFields()};
 $('note').oninput=()=>{r.note=$('note').value;changed()};
 function mark(start){
  if(!r.duration||v.readyState<1)return tell('等待视频加载');
- const t=Number(fmt(v.currentTime));
+ const t=Math.round(v.currentTime*fps())/fps();
  if(!start&&t<=(r.start??r.loose?.a??0))return tell('出点需要晚于入点');
  if(r.grade==='D')r.grade='';
  r.zero=false;r.invalid=null;editing=-1;
@@ -698,7 +783,7 @@ function mark(start){
 }
 let editing=-1;
 const from=$('fromSec'),to=$('toSec'),seconds=$('useSec');
-const roundTime=n=>Number(fmt(n));
+const roundTime=n=>Math.round(n*1e9)/1e9;
 function totalSeconds(d){
  if(d.grade==='D'||d.zero)return 0;
  if(d.cuts.length)return roundTime(d.cuts.reduce((sum,[a,b])=>sum+b-a,0));
@@ -726,10 +811,16 @@ document.addEventListener('pointerdown',e=>{if(!box.contains(e.target))drawer(fa
 box.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();drawer(false);seconds.focus()}};
 box.onfocusout=e=>{if(!box.contains(e.relatedTarget)&&!box.matches(':hover'))drawer(false)};
 function editRange(kind){
+ for(const el of [from,to,seconds]){
+  if(el.value && frameClock.read(el)===''){ $('rangeError').textContent=el.validationMessage;return }
+  el.setCustomValidity('')
+ }
+ const point=el=>{const n=frameClock.parse(el.value);return displaySeconds(r.duration)===displaySeconds(n)?r.duration:n}
+
  const dur=roundTime(r.duration);
- let a=from.value===''?null:roundTime(+from.value);
- let b=to.value===''?null:roundTime(+to.value);
- const length=seconds.value===''?null:roundTime(+seconds.value);
+ let a=from.value===''?null:roundTime(point(from));
+ let b=to.value===''?null:roundTime(point(to));
+ const length=seconds.value===''?null:roundTime(point(seconds));
  const idx=editing<0?r.cuts.length-1:editing;
  const others=r.cuts.filter((_,i)=>i!==idx);
  const rest=roundTime(others.reduce((n,[x,y])=>n+y-x,0));
@@ -760,7 +851,7 @@ function editRange(kind){
 }
 for(const input of [from,to,seconds]){
  input.onfocus=()=>input.select();
- input.oninput=()=>editRange(input===seconds?'duration':'range');
+ input.onchange=()=>editRange(input===seconds?'duration':'range');
  input.onkeydown=e=>{
   if(!e.isComposing&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.repeat&&Object.hasOwn(grades,e.key.toUpperCase())){
    e.preventDefault();e.stopPropagation();input.blur();grade(e.key.toUpperCase());
@@ -789,8 +880,8 @@ box.addEventListener('wheel',e=>{
  if(e.ctrlKey||e.metaKey||!e.deltaY||slider.disabled)return;
  e.preventDefault();
  drawer(true);
- const current=seconds.value===''?totalSeconds(r):Number(seconds.value);
- const delta=e.deltaY<0?0.1:-0.1;
+ const current=seconds.value===''?totalSeconds(r):frameClock.parse(seconds.value);
+ const delta=e.deltaY<0?1/fps():-1/fps();
  const next=Math.min(+slider.max,Math.max(+slider.min,roundTime(current+delta)));
  if(next===current&&markedRange(r))return;
  if(document.activeElement===from||document.activeElement===to)document.activeElement.blur();
@@ -877,7 +968,7 @@ track.onpointermove=e=>{
   cuts.splice(slot,0,[a,b]);
  }else{
   [a,b]=base;
-  const width=roundTime(b-a),min=Math.min(0.1,width);
+  const width=roundTime(b-a),min=Math.min(1/fps(),width);
   if(part==='left')a=roundTime(clamp(t,low,b-min));
   else if(part==='right')b=roundTime(clamp(t,a+min,high));
   else{
@@ -925,7 +1016,7 @@ function renderCuts(){
  for(const [el,value] of fields){
   el.max=dur;el.disabled=!dur;
   if(el!==document.activeElement)el.value=isD?(el===seconds&&r.zero?'0':''):value;
-  el.nextElementSibling.textContent=el.value===''||invalid?'':displaySeconds(el.value);
+  el.nextElementSibling.textContent=el.value===''||invalid?'':el.value;
  }
  $('rangeError').textContent=invalid?.error||'';
  $('ranges').replaceChildren();$('cuts').replaceChildren();
@@ -934,7 +1025,7 @@ function renderCuts(){
  const rest=isD?0:r.cuts.reduce((n,[x,y],i)=>i===idx?n:n+y-x,0);
  const nextCut=r.cuts[idx+1]?.[0]??dur;
  const max=isD?dur:roundTime(rest+(a!=null?nextCut-a:(b??dur)));
- slider.min=roundTime(rest+0.1);slider.max=Math.max(+slider.min,max);
+ slider.step=1/fps();slider.min=roundTime(rest+1/fps());slider.max=Math.max(+slider.min,max);
  slider.value=total;slider.disabled=!dur||max<+slider.min;
  for(const button of $('quick').children){
    const full=button.dataset.seconds==='all',n=Number(button.dataset.seconds);
@@ -1087,7 +1178,7 @@ function modal(title,html){
 $('close').onclick=()=>$('dialog').close();
 $('help').onclick=()=>modal('审片快捷键','<dl>'+
  [['空格','播放 / 暂停'],['←  /  →','切换素材，保留草稿'],['J  /  L','后退 / 前进 1 秒'],['I  /  O','标记入点 / 出点，可重复多次'],['Delete','删除选中的可用区间'],['Esc','取消正在拖动的区间'],['A  B  C  D','优质、可用、局部可用、不可用。默认评级即保存并换片'],['S','标记或取消最优，可选多条'],['1 – 6','切换对应的瑕疵标签'],['Enter','确定并播放下一条'],['F  /  Esc','切换 / 退出专注模式'],['M','静音 / 恢复声音']].map(([k,t])=>'<dt>'+k+'</dt><dd>'+t+'</dd>').join('')+
- '</dl><p>播放器按「秒:帧」显示，每秒 60 帧，不显示分钟。半秒为 00:30，00:59 的下一帧为 01:00。表格原片时长按百分之一秒显示，如 11.072 秒显示为 11:07。可用秒数仍为数值。</p><p>鼠标靠近画面左右边缘可翻看素材。点击上方文件名直接跳转。A、B、C 级需填写可用区间和备注。D 级自动记为 0 秒，填好备注即为已审。未审完显示黄色，不计入导出。瑕疵标签和最优选填。整条可用请在秒数菜单选「整段」。可以只填可用秒数，也可以填开始和结束时间自动计算。鼠标停在「可用」或滑杆上，滚动滚轮即可调节，每格 0.1 秒，上增下减。在进度条上层空白处拖出可用区间。拖两端调整时间，拖中间移动整段。可添加多段，时长自动相加。下层白色进度条用于定位画面。</p><p>在桌面版 Edge 或 Chrome 中选择文件夹，允许读取后，刷新可继续审核。权限到期时，点「继续上次审核」重新授权。可在「批次管理」中解除关联或保存并换批。请定期导出已确认的结果，清理浏览器数据会清除本地记录。</p>');
+ '</dl><p>播放器、剪点和人工表格使用累计秒.帧，默认 24 fps，00.23 的下一帧为 01.00。点击帧率可切换到 50 等整数帧率。</p><p>鼠标靠近画面左右边缘可翻看素材。点击上方文件名直接跳转。A、B、C 级需填写可用区间和备注。D 级自动记为 0 秒，填好备注即为已审。未审完显示黄色，不计入导出。瑕疵标签和最优选填。整条可用请在秒数菜单选「整段」。可以只填可用秒数，也可以填开始和结束时间自动计算。鼠标停在「可用」或滑杆上，滚动滚轮即可调节，每格 0.1 秒，上增下减。在进度条上层空白处拖出可用区间。拖两端调整时间，拖中间移动整段。可添加多段，时长自动相加。下层白色进度条用于定位画面。</p><p>在桌面版 Edge 或 Chrome 中选择文件夹，允许读取后，刷新可继续审核。权限到期时，点「继续上次审核」重新授权。可在「批次管理」中解除关联或保存并换批。请定期导出已确认的结果，清理浏览器数据会清除本地记录。</p>');
 body.ondragover=e=>e.preventDefault();
 
 $('meta').onclick=()=>{
@@ -1131,7 +1222,7 @@ function clean(s){
  return /^\s*[=+@-]/.test(text)?"'"+text:text;
 }
 // Sheet durations use hundredths of a second, independent of the playback frame counter.
-function sheetDuration(seconds){return displaySeconds(seconds).replace('.',':')}
+function sheetDuration(seconds){return displaySeconds(seconds)}
 function table(mode,source=items,title=workInput.value.trim()){
  const rows=source.filter(x=>x.data.done).map(({name,data:d})=>{
   const segments=fmt(totalSeconds(d));
@@ -1279,6 +1370,23 @@ function loadBatch(rows,target=null,forceNew=false){
  for(const item of rows)reviewState(item.data);
  record.rows=rows.map(({name,key,data})=>({name,key,data}));
  active=record;items=rows;nextIsNew=false;
+ // A trailing audio packet can extend the container past the last video frame.
+ let nextTrack=0
+ async function measureTracks(){
+  while(items===rows && nextTrack<rows.length){
+   const i=nextTrack++,item=rows[i],meta={}
+   try{
+    const hz=await fileFrameRate(item.file,meta)
+    if(items!==rows||!hz||!meta.frameCount)continue
+    item.sourceDuration=meta.frameCount/hz
+    item.data.duration=item.sourceDuration
+    labelRow(i)
+    if(r===item.data){syncTime();renderCuts()}
+   }catch{}
+  }
+ }
+ for(let i=0;i<4;i++)measureTracks()
+
  sessionFiles.set(record.id,rows.map(({file,name,path})=>({file,name,path})));
  body.classList.remove('waiting');
  workInput.value=record.title;showWorks();
